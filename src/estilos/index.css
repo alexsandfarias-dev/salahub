@@ -1,0 +1,20 @@
+@layer theme, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./site.css";
+
+/* Cores do SalaHub, também disponíveis no Tailwind: bg-soft, text-acc, border-line... */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-mut: var(--mut);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-acc: var(--acc);
+  --color-deep: var(--deep);
+  --color-gold: var(--gold);
+}
+
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1819);--ink:light-dark(#12292b,#e6f1f0);--mut:light-dark(#4a6163,#a5bcbb);--soft:light-dark(#e6f3f1,#15292a);--line:light-dark(#cfdfdd,#2a4344);--acc:light-dark(#0b625d,#6fd3c9);--deep:#0b4f4c;--gold:#f0b43c}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.log
+
+# Material que não vai para o repositório público
+livros/
+privado/
+*.pdf
+*.pptx
+*.docx
+*.xlsx
