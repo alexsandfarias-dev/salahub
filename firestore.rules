@@ -1,8 +1,24 @@
 rules_version = '2';
 
+// Só entra quem está na lista da turma, com o e-mail confirmado. A lista é do professor.
 // Cada pessoa lê e grava só a própria ficha. Todo o resto é negado.
 service cloud.firestore {
   match /databases/{database}/documents {
+    function confirmado() { return request.auth != null && request.auth.token.email_verified == true; }
+    function email() { return request.auth.token.email.lower(); }
+    // O mesmo e-mail de "professor" em src/conta/config.ts.
+    function professor() { return confirmado() && email() == 'alexsandfarias@gmail.com'; }
+    function liberado() { return professor() || (confirmado() && exists(/databases/$(database)/documents/turma/$(email()))); }
+
+    match /turma/{aluno} {
+      allow get: if professor() || (confirmado() && aluno == email());
+      allow list, delete: if professor();
+      allow create, update: if professor() && aluno == aluno.lower() && aluno.size() <= 120
+        && request.resource.data.keys().hasOnly(['nome', 'desde'])
+        && request.resource.data.nome is string && request.resource.data.nome.size() <= 80
+        && request.resource.data.desde == request.time;
+    }
+
     match /usuarios/{uid} {
       function dono() { return request.auth != null && request.auth.uid == uid; }
       function valido(d) {
@@ -20,8 +36,9 @@ service cloud.firestore {
           && (!('favoritas' in p) || (p.favoritas is map && p.favoritas.size() <= 40))
           && (!('notas' in p) || (p.notas is map && p.notas.size() <= 40));
       }
+      // Quem saiu da turma ainda pode ler e apagar o que é seu.
       allow get, delete: if dono();
-      allow create, update: if dono() && valido(request.resource.data);
+      allow create, update: if dono() && liberado() && valido(request.resource.data);
       allow list: if false;
     }
   }

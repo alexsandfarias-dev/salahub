@@ -8,5 +8,8 @@ export const firebaseConfig = {
   appId: "1:1021343373166:web:53a322d20f06743fcb937f",
 };
 
+/** Quem edita a lista da turma. Se mudar, mude também em firestore.rules. */
+export const professor = "alexsandfarias@gmail.com";
+
 /** Quem responde pelos dados pessoais. Aparece na Política de Privacidade. */
 export const responsavel = { nome: "Alexsander Farias", email: "alexsandfarias@gmail.com" };

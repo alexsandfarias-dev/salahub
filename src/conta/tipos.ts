@@ -1,6 +1,8 @@
 import type { Mudanca } from "../progresso";
+import type { Aluno } from "../turma";
 
-export interface Usuario { uid: string; nome: string; email: string; foto: string | null; /** Entra com e-mail e senha, e não só com o Google. */ temSenha: boolean }
+export interface Usuario { uid: string; nome: string; email: string; foto: string | null; /** O e-mail foi confirmado. Com o Google, já vem assim. */ confirmado: boolean; /** Entra com e-mail e senha, e não só com o Google. */ temSenha: boolean }
+export type Papel = "professor" | "aluno";
 export interface Dados { curso?: string; so?: unknown }
 export interface Gravacao { curso?: string; so?: Mudanca }
 
@@ -10,6 +12,15 @@ export interface Servico {
   entrar(email: string, senha: string, manter: boolean): Promise<void>;
   cadastrar(nome: string, email: string, senha: string): Promise<void>;
   recuperar(email: string): Promise<void>;
+  /** Manda de novo o link que confirma o e-mail. */
+  reenviar(): Promise<void>;
+  /** Busca a situação atual da pessoa e avisa quem está observando. */
+  atualizar(): Promise<void>;
+  /** Diz se a pessoa está na turma, agora e a cada mudança. Null quer dizer que não está. */
+  acesso(u: Usuario, f: (p: Papel | null) => void, falhou: () => void): () => void;
+  ouvirTurma(f: (l: Aluno[]) => void, falhou: () => void): () => void;
+  incluir(l: Aluno[]): Promise<void>;
+  remover(email: string): Promise<void>;
   sair(): Promise<void>;
   renomear(nome: string): Promise<void>;
   /** Apaga os dados e a conta. Pede a senha, ou o Google, outra vez. */

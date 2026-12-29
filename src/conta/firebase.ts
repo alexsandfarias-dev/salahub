@@ -1,14 +1,14 @@
 import { initializeApp } from "firebase/app";
 import {
   browserLocalPersistence, browserSessionPersistence, connectAuthEmulator, createUserWithEmailAndPassword, deleteUser, EmailAuthProvider, getAuth, GoogleAuthProvider,
-  onAuthStateChanged, reauthenticateWithCredential, reauthenticateWithPopup, sendPasswordResetEmail, setPersistence, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile, type User,
+  onAuthStateChanged, reauthenticateWithCredential, reauthenticateWithPopup, sendEmailVerification, sendPasswordResetEmail, setPersistence, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile, type User,
 } from "firebase/auth";
-import { arrayUnion, connectFirestoreEmulator, deleteDoc, doc, getFirestore, onSnapshot, serverTimestamp, setDoc } from "firebase/firestore";
+import { arrayUnion, collection, connectFirestoreEmulator, deleteDoc, doc, getFirestore, onSnapshot, serverTimestamp, setDoc, writeBatch } from "firebase/firestore";
 import { soltarConta } from "../estado";
-import { firebaseConfig } from "./config";
+import { firebaseConfig, professor } from "./config";
 import type { Dados, Gravacao, Servico, Usuario } from "./tipos";
 
-const usuario = (u: User): Usuario => ({ uid: u.uid, nome: u.displayName ?? "", email: u.email ?? "", foto: u.photoURL, temSenha: u.providerData.some((p) => p.providerId === "password") });
+const usuario = (u: User): Usuario => ({ uid: u.uid, nome: u.displayName ?? "", email: u.email ?? "", foto: u.photoURL, confirmado: u.emailVerified, temSenha: u.providerData.some((p) => p.providerId === "password") });
 
 /** O que vai para o banco. As etapas vistas são somadas às que já estão lá. */
 export const paraBanco = (g: Gravacao) => {
@@ -28,13 +28,38 @@ export function criar(): Servico {
   if (emulador) { connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true }); connectFirestoreEmulator(banco, "127.0.0.1", 8080); }
   const google = () => { const g = new GoogleAuthProvider(); g.setCustomParameters({ prompt: "select_account" }); return g; };
   const manterSessao = (sim: boolean) => setPersistence(auth, sim ? browserLocalPersistence : browserSessionPersistence);
+  const turma = (email: string) => doc(banco, "turma", email.toLowerCase());
+  // Depois de confirmar o e-mail, o link traz a pessoa de volta para o site.
+  const confirmar = (u: User) => sendEmailVerification(u, { url: location.origin + location.pathname });
+  let avisar: (u: Usuario | null) => void = () => {};
   return {
-    observar: (f) => onAuthStateChanged(auth, (u) => f(u && usuario(u))),
+    observar(f) { avisar = f; return onAuthStateChanged(auth, (u) => f(u && usuario(u))); },
     // A janela do Google precisa abrir logo após o clique, por isso a sessão é ajustada sem esperar.
     async entrarGoogle(manter) { void manterSessao(manter); await signInWithPopup(auth, google()); },
     async entrar(email, senha, manter) { await manterSessao(manter); await signInWithEmailAndPassword(auth, email, senha); },
-    async cadastrar(nome, email, senha) { await manterSessao(true); const c = await createUserWithEmailAndPassword(auth, email, senha); await updateProfile(c.user, { displayName: nome }); },
+    async cadastrar(nome, email, senha) { await manterSessao(true); const c = await createUserWithEmailAndPassword(auth, email, senha); await updateProfile(c.user, { displayName: nome }); await confirmar(c.user).catch(() => {}); },
     recuperar: (email) => sendPasswordResetEmail(auth, email),
+    async reenviar() { if (auth.currentUser) await confirmar(auth.currentUser); },
+    async atualizar() { const u = auth.currentUser; if (!u) return; await u.reload(); avisar(usuario(auth.currentUser ?? u)); },
+    acesso(u, f, falhou) {
+      let parar = () => {}, vale = true;
+      // O crachá guardado pode ser de antes da confirmação do e-mail. As regras do banco leem o novo.
+      void (auth.currentUser?.getIdToken(true) ?? Promise.reject()).then(() => {
+        if (!vale) return;
+        if (u.email.toLowerCase() === professor) { f("professor"); return; }
+        parar = onSnapshot(turma(u.email), { includeMetadataChanges: true }, (s) => { if (!s.metadata.fromCache) f(s.exists() ? "aluno" : null); }, falhou);
+      }).catch(() => { if (vale) falhou(); });
+      return () => { vale = false; parar(); };
+    },
+    ouvirTurma: (f, falhou) => onSnapshot(collection(banco, "turma"), (q) => f(q.docs.map((d) => ({ email: d.id, nome: String(d.data().nome ?? "") }))), falhou),
+    async incluir(l) {
+      for (let i = 0; i < l.length; i += 400) {
+        const lote = writeBatch(banco);
+        l.slice(i, i + 400).forEach((a) => lote.set(turma(a.email), { nome: a.nome, desde: serverTimestamp() }));
+        await lote.commit();
+      }
+    },
+    remover: (email) => deleteDoc(turma(email)),
     sair: () => signOut(auth),
     async renomear(nome) { if (auth.currentUser) await updateProfile(auth.currentUser, { displayName: nome }); },
     async excluir(senha) {

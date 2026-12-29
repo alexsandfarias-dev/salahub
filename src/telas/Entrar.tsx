@@ -3,10 +3,18 @@ import { useEffect, useState, type FormEvent } from "react";
 import { conta, demonstracao, mensagem, useSessao } from "../conta";
 import { Marca } from "./Moldura";
 
+export const Arte = () => (
+  <aside className="porta-arte" aria-hidden="true">
+    <div className="pilha arte"><div className="cam c0"><b>Usuário</b></div><div className="cam c1"><b>Aplicativos</b></div><div className="cam c2"><b>Sistema operacional</b></div><div className="cam c4"><b>Hardware</b></div></div>
+    <div className="porta-texto"><p>Aprenda testando cada ideia.</p>
+      <ul><li><FlaskConical size={22} />Simuladores para praticar</li><li><NotebookPen size={22} />Anotações salvas na sua conta</li><li><Smartphone size={22} />Continue em qualquer aparelho</li></ul></div>
+  </aside>
+);
+
 export type ModoEntrar = "entrar" | "cadastro" | "senha";
 const TEXTO: Record<ModoEntrar, [string, string, string]> = {
   entrar: ["Entre na sua conta", "Entre para acessar as aulas.", "Entrar"],
-  cadastro: ["Crie sua conta", "Use seu e-mail ou sua conta Google.", "Criar conta"],
+  cadastro: ["Crie sua conta", "Use o e-mail que você informou ao professor.", "Criar conta"],
   senha: ["Crie uma nova senha", "Informe seu e-mail e enviaremos um link.", "Enviar link"],
 };
 
@@ -41,7 +49,7 @@ export function Entrar({ modo }: { modo: ModoEntrar }) {
           {modo !== "senha" && <nav className="porta-abas" aria-label="Acesso"><a href="#entrar" aria-current={modo === "entrar" ? "page" : undefined}>Entrar</a><a href="#cadastro" aria-current={modo === "cadastro" ? "page" : undefined}>Criar conta</a></nav>}
           <h1>{titulo}</h1><p className="sub">{sub}</p>
           {fase === "falhou" && <div className="erro caiu" role="alert">Não foi possível carregar o login. Verifique a internet. <button className="vo" type="button" onClick={() => location.reload()}>Tentar de novo</button></div>}
-          {demonstracao && <p className="demo">Esta é uma prévia. Invente um e-mail e uma senha: nada é enviado nem guardado.</p>}
+          {demonstracao && <p className="demo">Prévia: com qualquer senha, <b>aluno@exemplo.com</b> entra e outros e-mails são barrados. O botão do Google entra como professor.</p>}
           {modo !== "senha" && <><button className="google" type="button" disabled={ocupado} onClick={() => tentar(() => conta.entrarGoogle(manter))}>Continuar com o Google</button><p className="ou"><span>ou use seu e-mail</span></p></>}
           {enviado ? (
             <div className="aviso" role="status"><Check size={20} aria-hidden="true" /><p>Se houver uma conta com <b>{email.trim()}</b>, o link chega em alguns minutos. Confira também a caixa de spam.</p></div>
@@ -62,11 +70,7 @@ export function Entrar({ modo }: { modo: ModoEntrar }) {
           {modo === "senha" ? <p className="troca">Lembrou a senha? <a href="#entrar">Entrar</a></p> : <p className="miudo">Ao continuar, você concorda com a <a href="#privacidade">Política de Privacidade</a>.</p>}
         </div>
       </main>
-      <aside className="porta-arte" aria-hidden="true">
-        <div className="pilha arte"><div className="cam c0"><b>Usuário</b></div><div className="cam c1"><b>Aplicativos</b></div><div className="cam c2"><b>Sistema operacional</b></div><div className="cam c4"><b>Hardware</b></div></div>
-        <div className="porta-texto"><p>Aprenda testando cada ideia.</p>
-          <ul><li><FlaskConical size={22} />Simuladores para praticar</li><li><NotebookPen size={22} />Anotações salvas na sua conta</li><li><Smartphone size={22} />Continue em qualquer aparelho</li></ul></div>
-      </aside>
+      <Arte />
     </div>
   );
 }

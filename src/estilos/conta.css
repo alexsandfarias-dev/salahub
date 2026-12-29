@@ -70,6 +70,23 @@
 .arte .c2{background:var(--gold);color:#2b1f05}
 .arte .c4{background:#101a45}
 
+/* Espera e turma */
+.espera{display:grid;gap:14px;justify-items:start}
+.espera>svg{color:var(--acc)}
+.espera b{overflow-wrap:anywhere}
+.espera .bt{width:auto}
+.espera .vo{display:inline-flex;align-items:center;gap:8px}
+.colar{display:block;width:100%;margin:6px 0 8px;padding:12px 14px;border:1px solid var(--bor);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
+.caixa .miudo+.linha{margin-top:14px}
+.busca.turma-busca{margin:0 0 8px}
+.perfil .turma-busca input{margin:0;padding-left:42px}
+.turma-busca svg{top:16px}
+.alunos{list-style:none;margin:0;padding:0;max-height:560px;overflow-y:auto}
+.alunos li{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.alunos span{flex:1;overflow-wrap:anywhere}
+.alunos b{font-weight:var(--medio)}
+.alunos small{display:block;color:var(--mut);font-size:15px}
+
 /* Perfil */
 .perfil{max-width:980px;gap:20px}
 .quem{display:flex;align-items:center;gap:20px;margin-bottom:8px;overflow-wrap:anywhere}

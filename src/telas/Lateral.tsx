@@ -1,4 +1,4 @@
-import { CalendarDays, Check, ChevronDown, LayoutGrid, Moon, Search, Sun, X } from "lucide-react";
+import { CalendarDays, Check, ChevronDown, LayoutGrid, Moon, Search, Sun, Users, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { etapasDa, inicioDo } from "../aulas";
 import { buscar } from "../busca";
@@ -9,8 +9,8 @@ import { acoes, progresso, useEstado } from "../estado";
 import { ehAula, type Aula } from "../tipos";
 import { Avatar } from "./Moldura";
 
-export function Lateral({ aulas, atual, oc, perfil, plano, aberta, fechar }: { aulas: Aula[]; atual?: number; oc?: number; perfil: boolean; plano: boolean; aberta: boolean; fechar: () => void }) {
-  const e = useEstado(), { usuario } = useSessao();
+export function Lateral({ aulas, atual, oc, perfil, plano, turma, aberta, fechar }: { aulas: Aula[]; atual?: number; oc?: number; perfil: boolean; plano: boolean; turma: boolean; aberta: boolean; fechar: () => void }) {
+  const e = useEstado(), { usuario, papel } = useSessao();
   const [q, setQ] = useState("");
   const campo = useRef<HTMLInputElement>(null), raiz = useRef<HTMLElement>(null);
   const unidades = useMemo(() => porUnidade(aulas), [aulas]);
@@ -53,8 +53,9 @@ export function Lateral({ aulas, atual, oc, perfil, plano, aberta, fechar }: { a
           </div>
         ) : (
           <>
-            <a className="lat-item" href="#aulas" aria-current={atual || perfil || plano ? undefined : "page"} onClick={sair}><LayoutGrid size={19} aria-hidden="true" />Todas as aulas</a>
+            <a className="lat-item" href="#aulas" aria-current={atual || perfil || plano || turma ? undefined : "page"} onClick={sair}><LayoutGrid size={19} aria-hidden="true" />Todas as aulas</a>
             <a className="lat-item" href="#plano" aria-current={plano ? "page" : undefined} onClick={sair}><CalendarDays size={19} aria-hidden="true" />Plano e cronograma</a>
+            {papel === "professor" && <a className="lat-item" href="#turma" aria-current={turma ? "page" : undefined} onClick={sair}><Users size={19} aria-hidden="true" />Turma</a>}
             <p className="lat-rot">{so.nome}</p>
             {unidades.map((u) => {
               const on = abertas.includes(u.nome), [num, nome] = u.nome.split(": ");

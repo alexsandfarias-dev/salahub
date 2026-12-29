@@ -2,12 +2,14 @@
 import { useSyncExternalStore } from "react";
 import { comConta, enviar, semConta, soltarConta } from "../estado";
 import { firebaseConfig } from "./config";
-import type { Servico, Usuario } from "./tipos";
+import type { Aluno } from "../turma";
+import type { Papel, Servico, Usuario } from "./tipos";
 
 export const demonstracao = import.meta.env.VITE_DEMO === "1";
 export const contasLigadas = demonstracao || !!firebaseConfig.apiKey || !!import.meta.env.VITE_EMULADOR;
 
-interface Sessao { fase: "carregando" | "fora" | "dentro" | "falhou"; usuario: Usuario | null }
+/** "confirmar": falta confirmar o e-mail. "barrado": o e-mail não está na lista da turma. */
+interface Sessao { fase: "carregando" | "fora" | "confirmar" | "barrado" | "dentro" | "falhou"; usuario: Usuario | null; papel?: Papel }
 let sessao: Sessao = { fase: contasLigadas ? "carregando" : "fora", usuario: null };
 const ouvintes = new Set<() => void>();
 const por = (x: Sessao) => { sessao = x; ouvintes.forEach((f) => f()); };
@@ -20,9 +22,20 @@ export async function iniciar() {
   if (!contasLigadas) { semConta(); return; }
   try {
     servico = demonstracao ? (await import("./demonstracao")).criar() : (await import("./firebase")).criar();
+    let parar = () => {};
+    const fechar = (fase: Sessao["fase"], usuario: Usuario | null) => { soltarConta(); semConta(); por({ fase, usuario }); };
     servico.observar((u) => {
-      if (u) { comConta(u.uid, servico!); por({ fase: "dentro", usuario: u }); }
-      else { semConta(); por({ fase: "fora", usuario: null }); }
+      parar(); parar = () => {};
+      if (!u) fechar("fora", null);
+      else if (!u.confirmado) fechar("confirmar", u);
+      else {
+        if (sessao.fase !== "dentro") por({ fase: "carregando", usuario: u });
+        parar = servico!.acesso(u, (papel) => {
+          if (!papel) { fechar("barrado", u); return; }
+          comConta(u.uid, servico!);
+          por({ fase: "dentro", usuario: sessao.usuario?.uid === u.uid ? sessao.usuario : u, papel });
+        }, () => fechar("falhou", u));
+      }
     });
   } catch { semConta(); por({ fase: "falhou", usuario: null }); }
 }
@@ -31,6 +44,11 @@ export const conta = {
   entrarGoogle: (manter: boolean) => pronto().entrarGoogle(manter),
   entrar: (e: string, s: string, manter: boolean) => pronto().entrar(e.trim(), s, manter),
   async cadastrar(nome: string, e: string, s: string) { await pronto().cadastrar(nome.trim(), e.trim(), s); if (sessao.usuario) por({ ...sessao, usuario: { ...sessao.usuario, nome: nome.trim() } }); },
+  reenviar: () => pronto().reenviar(),
+  atualizar: () => pronto().atualizar(),
+  ouvirTurma: (f: (l: Aluno[]) => void, falhou: () => void) => pronto().ouvirTurma(f, falhou),
+  incluir: (l: Aluno[]) => pronto().incluir(l),
+  remover: (e: string) => pronto().remover(e),
   recuperar: (e: string) => pronto().recuperar(e.trim()),
   async sair() { await Promise.race([enviar(), new Promise((r) => setTimeout(r, 3000))]); soltarConta(); await pronto().sair(); },
   async renomear(nome: string) { await pronto().renomear(nome.trim()); por({ ...sessao, usuario: { ...sessao.usuario!, nome: nome.trim() } }); },
