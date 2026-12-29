@@ -1,22 +1,39 @@
 rules_version = '2';
 
-// Só entra quem está na lista da turma, com o e-mail confirmado. A lista é do professor.
+// Só entra quem está na lista da turma, com o e-mail confirmado. A lista é do administrador.
 // Cada pessoa lê e grava só a própria ficha. Todo o resto é negado.
 service cloud.firestore {
   match /databases/{database}/documents {
     function confirmado() { return request.auth != null && request.auth.token.email_verified == true; }
     function email() { return request.auth.token.email.lower(); }
-    // O mesmo e-mail de "professor" em src/conta/config.ts.
-    function professor() { return confirmado() && email() == 'alexsandfarias@gmail.com'; }
-    function liberado() { return professor() || (confirmado() && exists(/databases/$(database)/documents/turma/$(email()))); }
+    // O mesmo e-mail de "administrador" em src/conta/config.ts.
+    function administrador() { return confirmado() && email() == 'alexsandfarias@gmail.com'; }
+    function liberado() { return administrador() || (confirmado() && exists(/databases/$(database)/documents/turma/$(email()))); }
 
     match /turma/{aluno} {
-      allow get: if professor() || (confirmado() && aluno == email());
-      allow list, delete: if professor();
-      allow create, update: if professor() && aluno == aluno.lower() && aluno.size() <= 120
+      allow get: if administrador() || (confirmado() && aluno == email());
+      allow list, delete: if administrador();
+      allow create, update: if administrador() && aluno == aluno.lower() && aluno.size() <= 120
         && request.resource.data.keys().hasOnly(['nome', 'desde'])
         && request.resource.data.nome is string && request.resource.data.nome.size() <= 80
         && request.resource.data.desde == request.time;
+    }
+
+    // Quem já criou conta. Cada pessoa grava só o próprio registro, com o e-mail que o login comprova.
+    match /cadastros/{uid} {
+      function eu() { return request.auth != null && request.auth.uid == uid; }
+      function texto(d, campo, max) { return !(campo in d) || (d[campo] is string && d[campo].size() <= max); }
+      function ficha(d) { return texto(d, 'matricula', 30) && texto(d, 'curso', 80) && texto(d, 'turma', 40) && texto(d, 'turno', 20); }
+      allow get, delete: if eu() || administrador();
+      allow list: if administrador();
+      allow create, update: if eu()
+        && request.resource.data.keys().hasOnly(['nome', 'email', 'confirmado', 'google', 'acesso', 'matricula', 'curso', 'turma', 'turno'])
+        && ficha(request.resource.data)
+        && request.resource.data.nome is string && request.resource.data.nome.size() <= 80
+        && request.resource.data.email == email()
+        && request.resource.data.confirmado == (request.auth.token.email_verified == true)
+        && request.resource.data.google is bool
+        && request.resource.data.acesso == request.time;
     }
 
     match /usuarios/{uid} {

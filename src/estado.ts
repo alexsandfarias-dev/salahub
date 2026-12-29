@@ -5,7 +5,7 @@ import type { Dados, Servico } from "./conta/tipos";
 import { aplicar, juntar, normalizar, porcento, temAlgo, trazer, VAZIO, type Mudanca, type Progresso } from "./progresso";
 
 type Tema = "claro" | "escuro" | null;
-export interface Estado extends Progresso { tema: Tema; curso: string; carregado: boolean; salvamento: "salvo" | "salvando" | "erro"; /** Há progresso de antes do login neste navegador. */ temLocal: boolean }
+export interface Estado extends Progresso { tema: Tema; carregado: boolean; salvamento: "salvo" | "salvando" | "erro"; /** Há progresso de antes do login neste navegador. */ temLocal: boolean }
 const CHAVE = "salahub:v1", CHAVE_TEMA = "salahub:tema", CHAVE_NAO = "salahub:nao-trazer";
 
 const guardar = (k: string, v: string | null) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* sem armazenamento, vale só nesta visita */ } };
@@ -13,7 +13,7 @@ const pegar = (k: string) => { try { return localStorage.getItem(k); } catch { r
 const local = (): unknown => { try { return JSON.parse(pegar(CHAVE) ?? "{}"); } catch { return {}; } };
 const temaSalvo = (): Tema => { const t = pegar(CHAVE_TEMA) ?? (local() as { tema?: string } | null)?.tema; return t === "claro" || t === "escuro" ? t : null; };
 
-let estado: Estado = { ...VAZIO, tema: temaSalvo(), curso: "", carregado: false, salvamento: "salvo", temLocal: false };
+let estado: Estado = { ...VAZIO, tema: temaSalvo(), carregado: false, salvamento: "salvo", temLocal: false };
 const ouvintes = new Set<() => void>();
 const por = (x: Partial<Estado>) => { estado = { ...estado, ...x }; ouvintes.forEach((f) => f()); };
 export const useEstado = () => useSyncExternalStore((f) => { ouvintes.add(f); return () => ouvintes.delete(f); }, () => estado);
@@ -54,7 +54,7 @@ export function semConta() {
   conta?.parar(); conta = null; clearTimeout(relogio);
   const guardado = modo === "espera" ? pendente : {};
   pendente = {}; modo = "local";
-  por({ ...normalizar(local()), curso: "", carregado: true, salvamento: "salvo", temLocal: false });
+  por({ ...normalizar(local()), carregado: true, salvamento: "salvo", temLocal: false });
   if (Object.keys(guardado).length) mudar(guardado);
 }
 export function comConta(uid: string, servico: Servico) {
@@ -63,11 +63,11 @@ export function comConta(uid: string, servico: Servico) {
   if (modo === "conta") pendente = {};
   if (modo === "local") pendente = {};
   modo = "conta";
-  por({ ...aplicar(VAZIO, pendente), curso: "", carregado: false, salvamento: "salvo", temLocal: temAlgo(normalizar(local())) && pegar(CHAVE_NAO) !== uid });
+  por({ ...aplicar(VAZIO, pendente), carregado: false, salvamento: "salvo", temLocal: temAlgo(normalizar(local())) && pegar(CHAVE_NAO) !== uid });
   const chegou = (d: Dados) => {
     if (conta?.uid !== uid) return;
     const primeira = !estado.carregado;
-    por({ ...aplicar(normalizar(d.so), pendente), curso: typeof d.curso === "string" ? d.curso : "", carregado: true });
+    por({ ...aplicar(normalizar(d.so), pendente), carregado: true });
     if (primeira) void enviar();
   };
   conta = { uid, servico, parar: () => {} };
@@ -87,6 +87,5 @@ export const acoes = {
   tema(tema: Tema) { guardar(CHAVE_TEMA, tema); por({ tema }); },
   trazerLocal() { mudar(trazer(estado, normalizar(local()))); guardar(CHAVE, null); por({ temLocal: false }); },
   naoTrazer() { if (conta) guardar(CHAVE_NAO, conta.uid); por({ temLocal: false }); },
-  async curso(curso: string) { if (!conta) return; await conta.servico.gravar(conta.uid, { curso }); por({ curso }); },
 };
 export const progresso = porcento;

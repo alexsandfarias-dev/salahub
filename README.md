@@ -41,9 +41,9 @@ Abra o endereço que aparecer no terminal, em geral http://localhost:5173/salahu
 
 ## Login obrigatório
 
-Quem abre o site vê a tela de login. As aulas aparecem depois de entrar. Só entra quem está na lista da turma e confirmou o e-mail. O professor edita a lista na tela Turma, e ela fica no banco (coleção `turma`), nunca no repositório.
+Quem abre o site vê a tela de login. As aulas aparecem depois de entrar. Só entra quem está na lista da turma e confirmou o e-mail. O aluno preenche o formulário em `#cadastro`, confirma o e-mail e espera. O administrador envia o formulário e libera cada pessoa no Painel administrativo. A lista (coleção `turma`) e os cadastros (coleção `cadastros`) ficam no banco, nunca no repositório.
 
-O e-mail do professor aparece em dois lugares, que precisam ser iguais: `src/conta/config.ts` e `firestore.rules`. Quando as regras mudarem, publique-as no Firebase antes de publicar o site.
+O e-mail do administrador aparece em dois lugares, que precisam ser iguais: `src/conta/config.ts` e `firestore.rules`. Quando as regras mudarem, publique-as no Firebase antes de publicar o site.
 
 Isso controla o acesso às telas e ao banco, mas não protege segredos: o repositório e os arquivos do site são públicos.
 

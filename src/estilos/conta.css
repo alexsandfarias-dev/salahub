@@ -70,6 +70,15 @@
 .arte .c2{background:var(--gold);color:#2b1f05}
 .arte .c4{background:#101a45}
 
+/* Formulário do aluno */
+.porta-meio.largo{max-width:560px}
+.porta .em-duas{grid-template-columns:1fr 1fr}
+.em-duas>.campo,.em-duas>.bt,.em-duas>.erro,.em-duas>.inteiro,.dois-campos>.inteiro{grid-column:1/-1}
+.porta select{display:block;width:100%;min-height:50px;margin-top:6px;padding:0 12px;border:1px solid var(--bor);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-weight:400}
+.espera form{width:100%}
+.espera .em-duas .bt{width:100%}
+.espera .ident{margin:0}
+
 /* Espera e turma */
 .espera{display:grid;gap:14px;justify-items:start}
 .espera>svg{color:var(--acc)}
@@ -81,11 +90,22 @@
 .busca.turma-busca{margin:0 0 8px}
 .perfil .turma-busca input{margin:0;padding-left:42px}
 .turma-busca svg{top:16px}
-.alunos{list-style:none;margin:0;padding:0;max-height:560px;overflow-y:auto}
-.alunos li{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
-.alunos span{flex:1;overflow-wrap:anywhere}
-.alunos b{font-weight:var(--medio)}
-.alunos small{display:block;color:var(--mut);font-size:15px}
+.alunos{list-style:none;margin:0;padding:0}
+.alunos li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px) 104px;gap:6px 20px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.alunos li:last-child{border:0}
+.alunos b{font-weight:var(--medio);overflow-wrap:anywhere}
+.alunos small{display:block;color:var(--mut);font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.painel .caixa>.vo{margin-bottom:8px}
+.alunos button{min-height:44px;padding:6px 14px;justify-content:center}
+.selo{display:inline-block;padding:3px 10px;border-radius:7px;font-size:15px;font-weight:var(--medio);background:var(--hov)}
+.selo.turma{background:color-mix(in srgb,var(--ok) 18%,var(--bg))}
+.selo.fora{background:color-mix(in srgb,var(--gold) 30%,var(--bg))}
+.painel-topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.painel .filtros{margin:0}
+.janela.larga{width:min(620px,calc(100vw - 32px))}
+@media(max-width:700px){.alunos li{grid-template-columns:minmax(0,1fr) auto}
+.quem-e{grid-column:1/-1}
+}
 
 /* Perfil */
 .perfil{max-width:980px;gap:20px}
@@ -132,7 +152,7 @@
 .porta-abas{margin-bottom:12px}
 .porta h1{font-size:26px}
 .porta .sub{margin-bottom:12px}
-.porta input:not([type=checkbox]),.google{min-height:44px}
+.porta input:not([type=checkbox]),.porta select,.google{min-height:44px}
 .com-olho button{bottom:0}
 .porta form{gap:10px}
 .ou{margin:8px 0}
@@ -144,7 +164,7 @@
 .porta-arte{position:sticky;top:16px;height:calc(100vh - 32px);display:none}
 }
 @media(max-width:600px){
-.dois-campos{grid-template-columns:minmax(0,1fr)}
+.dois-campos,.porta .em-duas{grid-template-columns:minmax(0,1fr)}
 .caixa{padding:22px 20px}
 .avatar.grande{width:64px;height:64px;font-size:23px}
 .quem{gap:14px}

@@ -1,4 +1,4 @@
-import { CalendarDays, Check, ChevronDown, LayoutGrid, Moon, Search, Sun, Users, X } from "lucide-react";
+import { CalendarDays, Check, ChevronDown, LayoutGrid, Moon, Search, ShieldCheck, Sun, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { etapasDa, inicioDo } from "../aulas";
 import { buscar } from "../busca";
@@ -9,7 +9,7 @@ import { acoes, progresso, useEstado } from "../estado";
 import { ehAula, type Aula } from "../tipos";
 import { Avatar } from "./Moldura";
 
-export function Lateral({ aulas, atual, oc, perfil, plano, turma, aberta, fechar }: { aulas: Aula[]; atual?: number; oc?: number; perfil: boolean; plano: boolean; turma: boolean; aberta: boolean; fechar: () => void }) {
+export function Lateral({ aulas, atual, oc, perfil, plano, painel, aberta, fechar }: { aulas: Aula[]; atual?: number; oc?: number; perfil: boolean; plano: boolean; painel: boolean; aberta: boolean; fechar: () => void }) {
   const e = useEstado(), { usuario, papel } = useSessao();
   const [q, setQ] = useState("");
   const campo = useRef<HTMLInputElement>(null), raiz = useRef<HTMLElement>(null);
@@ -53,9 +53,9 @@ export function Lateral({ aulas, atual, oc, perfil, plano, turma, aberta, fechar
           </div>
         ) : (
           <>
-            <a className="lat-item" href="#aulas" aria-current={atual || perfil || plano || turma ? undefined : "page"} onClick={sair}><LayoutGrid size={19} aria-hidden="true" />Todas as aulas</a>
+            <a className="lat-item" href="#aulas" aria-current={atual || perfil || plano || painel ? undefined : "page"} onClick={sair}><LayoutGrid size={19} aria-hidden="true" />Todas as aulas</a>
             <a className="lat-item" href="#plano" aria-current={plano ? "page" : undefined} onClick={sair}><CalendarDays size={19} aria-hidden="true" />Plano e cronograma</a>
-            {papel === "professor" && <a className="lat-item" href="#turma" aria-current={turma ? "page" : undefined} onClick={sair}><Users size={19} aria-hidden="true" />Turma</a>}
+            {papel === "administrador" && <a className="lat-item" href="#painel" aria-current={painel ? "page" : undefined} onClick={sair}><ShieldCheck size={19} aria-hidden="true" />Painel administrativo</a>}
             <p className="lat-rot">{so.nome}</p>
             {unidades.map((u) => {
               const on = abertas.includes(u.nome), [num, nome] = u.nome.split(": ");
@@ -75,7 +75,7 @@ export function Lateral({ aulas, atual, oc, perfil, plano, turma, aberta, fechar
         )}
       </nav>
       <div className="lat-pe">
-        {usuario && <a className="lat-conta" href="#perfil" aria-current={perfil ? "page" : undefined} onClick={sair}><Avatar nome={usuario.nome || usuario.email} foto={usuario.foto} /><span><b>{usuario.nome || "Meu perfil"}</b><small>{usuario.email}</small></span></a>}
+        {usuario && <a className="lat-conta" href="#perfil" aria-current={perfil ? "page" : undefined} onClick={sair}><Avatar nome={usuario.nome || usuario.email} foto={usuario.foto} /><span><b>{usuario.nome || "Meu perfil"}</b><small>{papel === "administrador" ? "Administrador" : usuario.email}</small></span></a>}
       <button className="lat-item tema" onClick={() => acoes.tema(escuro ? "claro" : "escuro")}>{escuro ? <Sun size={19} aria-hidden="true" /> : <Moon size={19} aria-hidden="true" />}{escuro ? "Tema claro" : "Tema escuro"}</button>
       </div>
     </aside>

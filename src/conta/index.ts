@@ -1,8 +1,8 @@
 // Quem está conectado. O Firebase só é baixado quando o site está configurado.
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { comConta, enviar, semConta, soltarConta } from "../estado";
 import { firebaseConfig } from "./config";
-import type { Aluno } from "../turma";
+import type { Aluno, Cadastro, Ficha } from "../turma";
 import type { Papel, Servico, Usuario } from "./tipos";
 
 export const demonstracao = import.meta.env.VITE_DEMO === "1";
@@ -27,7 +27,7 @@ export async function iniciar() {
     servico.observar((u) => {
       parar(); parar = () => {};
       if (!u) fechar("fora", null);
-      else if (!u.confirmado) fechar("confirmar", u);
+      else if (!u.confirmado) { fechar("confirmar", u); void servico!.registrar().catch(() => {}); }
       else {
         if (sessao.fase !== "dentro") por({ fase: "carregando", usuario: u });
         parar = servico!.acesso(u, (papel) => {
@@ -43,17 +43,27 @@ export async function iniciar() {
 export const conta = {
   entrarGoogle: (manter: boolean) => pronto().entrarGoogle(manter),
   entrar: (e: string, s: string, manter: boolean) => pronto().entrar(e.trim(), s, manter),
-  async cadastrar(nome: string, e: string, s: string) { await pronto().cadastrar(nome.trim(), e.trim(), s); if (sessao.usuario) por({ ...sessao, usuario: { ...sessao.usuario, nome: nome.trim() } }); },
+  async cadastrar(nome: string, e: string, s: string, ficha: Ficha) { await pronto().cadastrar(nome.trim(), e.trim(), s, ficha); if (sessao.usuario) por({ ...sessao, usuario: { ...sessao.usuario, nome: nome.trim() } }); },
   reenviar: () => pronto().reenviar(),
   atualizar: () => pronto().atualizar(),
   ouvirTurma: (f: (l: Aluno[]) => void, falhou: () => void) => pronto().ouvirTurma(f, falhou),
+  ouvirCadastros: (f: (l: Cadastro[]) => void, falhou: () => void) => pronto().ouvirCadastros(f, falhou),
   incluir: (l: Aluno[]) => pronto().incluir(l),
   remover: (e: string) => pronto().remover(e),
   recuperar: (e: string) => pronto().recuperar(e.trim()),
   async sair() { await Promise.race([enviar(), new Promise((r) => setTimeout(r, 3000))]); soltarConta(); await pronto().sair(); },
   async renomear(nome: string) { await pronto().renomear(nome.trim()); por({ ...sessao, usuario: { ...sessao.usuario!, nome: nome.trim() } }); },
+  /** Guarda os dados de estudante de quem já entrou. */
+  async completar(nome: string, ficha: Ficha) { if (nome.trim() !== sessao.usuario?.nome) await conta.renomear(nome); await pronto().registrar(ficha); },
   async excluir(senha: string) { await pronto().excluir(senha); },
 };
+
+/** Dados de estudante de quem entrou. Undefined enquanto carrega, null se não deu para ler. */
+export function useFicha(uid?: string) {
+  const [ficha, setFicha] = useState<Ficha | null>();
+  useEffect(() => { setFicha(undefined); return uid ? pronto().ouvirFicha(uid, setFicha, () => setFicha(null)) : undefined; }, [uid]);
+  return ficha;
+}
 
 const ERROS: Record<string, string> = {
   "auth/invalid-credential": "E-mail ou senha incorretos.",

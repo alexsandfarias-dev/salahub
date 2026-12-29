@@ -1,16 +1,16 @@
 import type { Mudanca } from "../progresso";
-import type { Aluno } from "../turma";
+import type { Aluno, Cadastro, Ficha } from "../turma";
 
 export interface Usuario { uid: string; nome: string; email: string; foto: string | null; /** O e-mail foi confirmado. Com o Google, já vem assim. */ confirmado: boolean; /** Entra com e-mail e senha, e não só com o Google. */ temSenha: boolean }
-export type Papel = "professor" | "aluno";
-export interface Dados { curso?: string; so?: unknown }
-export interface Gravacao { curso?: string; so?: Mudanca }
+export type Papel = "administrador" | "aluno";
+export interface Dados { so?: unknown }
+export interface Gravacao { so?: Mudanca }
 
 export interface Servico {
   observar(f: (u: Usuario | null) => void): () => void;
   entrarGoogle(manter: boolean): Promise<void>;
   entrar(email: string, senha: string, manter: boolean): Promise<void>;
-  cadastrar(nome: string, email: string, senha: string): Promise<void>;
+  cadastrar(nome: string, email: string, senha: string, ficha: Ficha): Promise<void>;
   recuperar(email: string): Promise<void>;
   /** Manda de novo o link que confirma o e-mail. */
   reenviar(): Promise<void>;
@@ -19,6 +19,10 @@ export interface Servico {
   /** Diz se a pessoa está na turma, agora e a cada mudança. Null quer dizer que não está. */
   acesso(u: Usuario, f: (p: Papel | null) => void, falhou: () => void): () => void;
   ouvirTurma(f: (l: Aluno[]) => void, falhou: () => void): () => void;
+  ouvirCadastros(f: (l: Cadastro[]) => void, falhou: () => void): () => void;
+  /** Anota que a pessoa tem conta, para o painel do administrador. */
+  registrar(ficha?: Ficha): Promise<void>;
+  ouvirFicha(uid: string, f: (x: Ficha) => void, falhou: () => void): () => void;
   incluir(l: Aluno[]): Promise<void>;
   remover(email: string): Promise<void>;
   sair(): Promise<void>;

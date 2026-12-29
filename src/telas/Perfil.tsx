@@ -1,22 +1,22 @@
 import { BookOpenCheck, Download, KeyRound, LogOut, Menu, NotebookPen, Star, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { etapasDa } from "../aulas";
-import { conta, mensagem, useSessao } from "../conta";
+import { conta, mensagem, useFicha, useSessao } from "../conta";
 import { so } from "../dados/so";
-import { acoes, progresso, useEstado } from "../estado";
+import { progresso, useEstado } from "../estado";
+import { completa, lerFicha } from "../turma";
 import type { Aula } from "../tipos";
+import { CamposFicha } from "./CamposFicha";
 import { Avatar } from "./Moldura";
 
-const CURSOS = ["Análise e Desenvolvimento de Sistemas", "Sistemas de Informação", "Ciência da Computação", "Engenharia de Software", "Engenharia de Computação", "Outro"];
-
 export function Perfil({ aulas, menu }: { aulas: Aula[]; menu: () => void }) {
-  const { fase, usuario: u } = useSessao(), e = useEstado();
-  const [nome, setNome] = useState(u?.nome ?? ""), [curso, setCurso] = useState(e.curso);
+  const { fase, usuario: u, papel } = useSessao(), e = useEstado(), guardada = useFicha(u?.uid), aluno = papel !== "administrador";
+  const [nome, setNome] = useState(u?.nome ?? ""), [ficha, setFicha] = useState(() => lerFicha({}));
   const [aviso, setAviso] = useState<{ ok: boolean; texto: string } | null>(null), [ocupado, setOcupado] = useState(false), [senha, setSenha] = useState("");
   const janela = useRef<HTMLDialogElement>(null), [erroExcluir, setErroExcluir] = useState("");
   useEffect(() => { document.title = "Meu perfil | SalaHub"; }, []);
   useEffect(() => { if (fase === "fora" || fase === "falhou") location.hash = "entrar"; }, [fase]);
-  useEffect(() => { setCurso(e.curso); }, [e.curso]);
+  useEffect(() => { if (guardada) setFicha(guardada); }, [guardada]);
   useEffect(() => { setNome(u?.nome ?? ""); }, [u?.nome]);
   if (!u) return <main className="pag"><p className="sub">Carregando seu perfil</p></main>;
 
@@ -24,7 +24,7 @@ export function Perfil({ aulas, menu }: { aulas: Aula[]; menu: () => void }) {
   const etapas = aulas.reduce((s, a) => s + etapasDa(a).length, 0), vistas = aulas.reduce((s, a) => s + (e.vistas[a.n] ?? []).filter((k) => k < etapasDa(a).length).length, 0);
   const comNota = aulas.filter((a) => e.notas[a.n]?.trim());
   const favoritas = Object.values(e.favoritas).filter(Boolean).length, aulasDe = (n: number) => (n === 1 ? "aula" : "aulas");
-  const mudou = nome.trim() !== u.nome || curso !== e.curso;
+  const mudou = nome.trim() !== u.nome || (aluno && !!guardada && JSON.stringify(lerFicha({ ...ficha })) !== JSON.stringify(guardada));
 
   const fazer = async (f: () => Promise<void>, texto: string) => {
     setOcupado(true); setAviso(null);
@@ -33,10 +33,12 @@ export function Perfil({ aulas, menu }: { aulas: Aula[]; menu: () => void }) {
   const salvar = (x: FormEvent) => {
     x.preventDefault();
     if (!nome.trim()) return setAviso({ ok: false, texto: "Informe seu nome." });
-    void fazer(async () => { if (nome.trim() !== u.nome) await conta.renomear(nome); if (curso !== e.curso) await acoes.curso(curso); }, "Perfil salvo.");
+    const f = lerFicha({ ...ficha });
+    if (aluno && !completa(f)) return setAviso({ ok: false, texto: "Preencha todos os campos." });
+    void fazer(() => (aluno ? conta.completar(nome, f) : conta.renomear(nome)), "Perfil salvo.");
   };
   const baixar = () => {
-    const d = { nome: u.nome, email: u.email, curso: e.curso, disciplina: so.nome, etapasVistas: e.vistas, favoritas: Object.keys(e.favoritas).filter((n) => e.favoritas[n]).map(Number), anotacoes: e.notas };
+    const d = { nome: u.nome, email: u.email, ...guardada, disciplina: so.nome, etapasVistas: e.vistas, favoritas: Object.keys(e.favoritas).filter((n) => e.favoritas[n]).map(Number), anotacoes: e.notas };
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 2)], { type: "application/json" })); a.download = "meus-dados-salahub.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
   const excluir = async (x: FormEvent) => {
@@ -63,8 +65,8 @@ export function Perfil({ aulas, menu }: { aulas: Aula[]; menu: () => void }) {
       <section className="caixa">
         <h2>Seus dados</h2>
         <form onSubmit={salvar} className="dois-campos">
-          <label>Nome<input id="p-nome" autoComplete="name" required maxLength={80} value={nome} onChange={(x) => setNome(x.target.value)} /></label>
-          <label>Curso (opcional)<select id="p-curso" value={curso} disabled={!e.carregado} onChange={(x) => setCurso(x.target.value)}><option value="">Prefiro não informar</option>{CURSOS.map((c) => <option key={c}>{c}</option>)}</select></label>
+          <label className="inteiro">Nome<input id="p-nome" autoComplete="name" required maxLength={80} value={nome} onChange={(x) => setNome(x.target.value)} /></label>
+          {aluno && <CamposFicha ficha={ficha} mudar={setFicha} desligado={!guardada} />}
           <div className="linha"><button className="bt" disabled={ocupado || !mudou}>Salvar</button>{aviso && aviso.texto && <p className={aviso.ok ? "certo-t" : "erro"} role={aviso.ok ? "status" : "alert"}>{aviso.texto}</p>}</div>
         </form>
       </section>
