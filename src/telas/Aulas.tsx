@@ -1,0 +1,51 @@
+import { ArrowRight, Check, Menu, Star } from "lucide-react";
+import { useState } from "react";
+import { etapasDa, temSimulacoes } from "../aulas";
+import { so } from "../dados/so";
+import { acoes, progresso, useEstado } from "../estado";
+import type { Aula } from "../tipos";
+
+const FILTROS = ["Todas", "Em andamento", "Concluídas", "Favoritas"] as const;
+type Filtro = (typeof FILTROS)[number];
+const VAZIO: Record<Filtro, string> = { Todas: "", "Em andamento": "Nenhuma aula em andamento. Abra uma aula para começar.", Concluídas: "Nenhuma aula concluída ainda.", Favoritas: "Nenhuma favorita ainda. Use a estrela de uma aula para guardá-la aqui." };
+
+export function Aulas({ aulas, menu }: { aulas: Aula[]; menu: () => void }) {
+  const e = useEstado();
+  const [filtro, setFiltro] = useState<Filtro>("Todas");
+  const itens = aulas.map((a) => { const total = etapasDa(a).length; return { a, total, p: progresso(e, a.n, total), fav: e.favoritas.includes(a.n) }; });
+  const passa = (f: Filtro) => itens.filter((x) => (f === "Todas" ? true : f === "Favoritas" ? x.fav : f === "Concluídas" ? x.p === 100 : x.p > 0 && x.p < 100));
+  const lista = passa(filtro);
+
+  // Continua a última aula aberta; se ela terminou, sugere a seguinte.
+  const recente = itens.find((x) => x.a.n === e.recente);
+  const seguir = recente && recente.p === 100 ? itens[recente.a.n] : recente;
+  const alvo = seguir ?? itens.find((x) => x.p < 100) ?? itens[0];
+  const etapa = alvo.p < 100 ? (e.ultima[alvo.a.n] ?? 0) : 0;
+
+  return (
+    <main className="pag">
+      <div className="pag-topo"><button className="ic" aria-label="Menu" onClick={menu}><Menu size={21} /></button></div>
+      <h1>{so.nome}</h1>
+      <p className="sub">Semestre {so.semestre}, {so.dia}</p>
+
+      <a className="seguir" href={`#so-${alvo.a.n}${etapa ? `-${etapa + 1}` : ""}`}>
+        <div><small>{alvo.p === 100 ? "Você concluiu todas as aulas" : alvo.p ? "Continue de onde parou" : recente ? "Próxima aula" : "Comece por aqui"}</small><strong>Aula {alvo.a.n}: {alvo.a.titulo}</strong>{alvo.p > 0 && alvo.p < 100 && <span>Etapa {etapa + 1} de {alvo.total}: {etapasDa(alvo.a)[etapa].t}</span>}</div>
+        <span className="bt">{alvo.p === 100 ? "Rever" : alvo.p ? "Continuar" : "Começar"}<ArrowRight size={19} aria-hidden="true" /></span>
+      </a>
+
+      <div className="filtros" role="group" aria-label="Filtrar aulas">{FILTROS.map((f) => <button key={f} aria-pressed={f === filtro} onClick={() => setFiltro(f)}>{f}<small>{passa(f).length}</small></button>)}</div>
+      {lista.length ? (
+        <ul className="cartoes">{lista.map(({ a, total, p, fav }) => (
+          <li key={a.n} className="cartao">
+            <button className="ic estrela" aria-pressed={fav} aria-label={`${fav ? "Tirar das favoritas" : "Favoritar"}: Aula ${a.n}`} onClick={() => acoes.favoritar(a.n)}><Star size={19} /></button>
+            <small>Aula {a.n}, {a.data}</small>
+            <h2><a href={`#so-${a.n}`}>{a.titulo}</a></h2>
+            <p>{total} etapas{temSimulacoes(a) && ", com simuladores"}</p>
+            <div className="cart-pe">{p === 100 ? <span className="ok"><Check size={17} aria-hidden="true" />Concluída</span> : p ? <><i className="barra"><b style={{ width: `${p}%` }} /></i><span>{p}%</span></> : <span>Não iniciada</span>}</div>
+          </li>
+        ))}</ul>
+      ) : <p className="vazio">{VAZIO[filtro]}</p>}
+      <footer>Prof. Alexsander Farias. O progresso e as anotações ficam só neste navegador.</footer>
+    </main>
+  );
+}

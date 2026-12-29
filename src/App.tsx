@@ -1,12 +1,15 @@
 import { useEffect, useState } from "react";
 import { etapasDa } from "./aulas";
-import { Cronograma } from "./componentes/Cronograma";
-import { Inicio } from "./componentes/Inicio";
-import { TelaAula } from "./componentes/TelaAula";
 import { so } from "./dados/so";
+import { useEstado } from "./estado";
+import { Aulas } from "./telas/Aulas";
+import { Lateral } from "./telas/Lateral";
+import { TelaAula } from "./telas/TelaAula";
 import { ehAula } from "./tipos";
 
-/** Endereços: #so é o cronograma, #so-2 é a Aula 2 e #so-2-5 é a etapa 5 da Aula 2. */
+const aulas = so.aulas.filter(ehAula);
+
+/** Endereços: #so-2 é a Aula 2 e #so-2-5 é a etapa 5 da Aula 2. Qualquer outro mostra a lista. */
 const useEndereco = () => {
   const [h, setH] = useState(() => location.hash.slice(1));
   useEffect(() => {
@@ -18,23 +21,30 @@ const useEndereco = () => {
 };
 
 export function App() {
-  const h = useEndereco();
-  const m = h.match(/^so-(\d+)(?:-(\d+))?$/);
-  const aulas = so.aulas.filter(ehAula);
+  const m = useEndereco().match(/^so-(\d+)(?:-(\d+))?$/);
   const aula = m ? aulas[Number(m[1]) - 1] : undefined;
-  const lista = !aula && (h === "so" || !!m);
-  useEffect(() => { if (!aula) document.title = lista ? `${so.nome} | SalaHub` : "SalaHub"; }, [aula, lista]);
+  const { tema } = useEstado();
+  const [gaveta, setGaveta] = useState(false);
+  const [recolhida, setRecolhida] = useState(false);
+
+  useEffect(() => {
+    if (tema) document.documentElement.dataset.theme = tema === "escuro" ? "dark" : "light";
+    else delete document.documentElement.dataset.theme;
+  }, [tema]);
+  useEffect(() => { if (!aula) document.title = "SalaHub"; }, [aula]);
+
+  // No celular o menu é uma gaveta; no computador, ele recolhe.
+  const menu = () => (matchMedia("(max-width: 900px)").matches ? setGaveta(true) : setRecolhida(!recolhida));
 
   return (
-    <>
-      <header>
-        <a className="marca" href="#inicio"><img src={`${import.meta.env.BASE_URL}icone.svg`} alt="" width="40" height="40" /><span>Sala<b>Hub</b></span></a>
-        <a className="lk" href="#so">{so.nome}</a>
-      </header>
-      <main>
-        {aula ? <TelaAula disciplina={so.nome} aula={aula} proxima={aulas[aula.n]} etapas={etapasDa(aula)} etapa={Number(m![2] ?? 1) - 1} /> : lista ? <Cronograma /> : <Inicio />}
-      </main>
-      <footer><p>Prof. Alexsander Farias</p><p>SalaHub: aulas para acompanhar, testar e rever</p></footer>
-    </>
+    <div className={`app ${recolhida ? "recolhida" : ""} ${gaveta ? "gaveta" : ""}`}>
+      <Lateral aulas={aulas} atual={aula?.n} aberta={gaveta} fechar={() => setGaveta(false)} />
+      {gaveta && <button className="fundo" aria-label="Fechar o menu" onClick={() => setGaveta(false)} />}
+      <div className="area">
+        {aula
+          ? <TelaAula key={aula.n} aula={aula} proxima={aulas[aula.n]} etapas={etapasDa(aula)} etapa={m![2] ? Number(m![2]) - 1 : 0} menu={menu} />
+          : <Aulas aulas={aulas} menu={menu} />}
+      </div>
+    </div>
   );
 }

@@ -1,0 +1,89 @@
+import { ArrowLeft, ArrowRight, Check, ChevronUp, FlaskConical, Maximize, Menu, Minimize, NotebookPen, PencilLine, Star, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { acoes, progresso, useEstado } from "../estado";
+import type { Aula, Etapa } from "../tipos";
+import { Cronometro } from "./Cronometro";
+
+interface Props { aula: Aula; proxima?: Aula; etapas: Etapa[]; etapa: number; menu: () => void }
+const icone = (t: string) => (t.startsWith("Simulador") ? <FlaskConical size={17} aria-label="Simulador" /> : /^(Atividade|Verifique|Questões|Exercícios)/.test(t) ? <PencilLine size={17} aria-label="Atividade" /> : null);
+
+export function TelaAula({ aula, proxima, etapas, etapa, menu }: Props) {
+  const e = useEstado();
+  const total = etapas.length, k = Math.min(total - 1, Math.max(0, etapa)), ultima = k === total - 1;
+  const url = (i: number) => `#so-${aula.n}-${i + 1}`;
+  const antes = k ? url(k - 1) : undefined, depois = ultima ? (proxima ? `#so-${proxima.n}` : "#aulas") : url(k + 1);
+  const [foco, setFoco] = useState(false), [indice, setIndice] = useState(false), [notas, setNotas] = useState(false);
+  const pe = useRef<HTMLDivElement>(null), lista = useRef<HTMLDivElement>(null);
+  const fav = e.favoritas.includes(aula.n), vistas = e.vistas[aula.n] ?? [], feita = progresso(e, aula.n, total) === 100;
+
+  useEffect(() => { document.title = `Aula ${aula.n}: ${etapas[k].t} | SalaHub`; acoes.visitar(aula.n, k); setIndice(false); }, [aula, etapas, k]);
+
+  // Setas do teclado e passador de slides.
+  useEffect(() => {
+    const tecla = (x: KeyboardEvent) => {
+      if (x.ctrlKey || x.altKey || x.metaKey || /INPUT|SELECT|TEXTAREA/.test((x.target as HTMLElement).tagName)) return;
+      const ir = ["ArrowRight", "PageDown"].includes(x.key) ? depois : ["ArrowLeft", "PageUp"].includes(x.key) ? antes : undefined;
+      if (ir) { x.preventDefault(); location.hash = ir; } else if (x.key === "Escape") { if (indice) setIndice(false); else if (notas) setNotas(false); else setFoco(false); }
+    };
+    addEventListener("keydown", tecla);
+    return () => removeEventListener("keydown", tecla);
+  }, [antes, depois, indice, notas]);
+  useEffect(() => {
+    if (!indice) return;
+    lista.current?.querySelector("[aria-current]")?.scrollIntoView({ block: "center" });
+    const fora = (x: MouseEvent) => { if (!pe.current?.contains(x.target as Node)) setIndice(false); };
+    addEventListener("mousedown", fora);
+    return () => removeEventListener("mousedown", fora);
+  }, [indice]);
+
+  // Apresentar: texto maior, sem menus e em tela cheia quando o navegador permite.
+  useEffect(() => { document.body.classList.toggle("foco", foco); return () => document.body.classList.remove("foco"); }, [foco]);
+  useEffect(() => {
+    const saiu = () => { if (!document.fullscreenElement) setFoco(false); };
+    document.addEventListener("fullscreenchange", saiu);
+    return () => document.removeEventListener("fullscreenchange", saiu);
+  }, []);
+  const apresentar = () => {
+    if (!foco) document.documentElement.requestFullscreen?.().catch(() => {});
+    else if (document.fullscreenElement) document.exitFullscreen();
+    setFoco(!foco);
+  };
+
+  return (
+    <>
+      <div className="topo">
+        <button className="ic menu" aria-label="Menu" onClick={menu}><Menu size={21} /></button>
+        <p className="trilha"><a href="#aulas">Aulas</a><span>/</span><b>Aula {aula.n}: {aula.titulo}</b></p>
+        <div className="acoes">
+          <button className="ac so-ic" aria-pressed={fav} aria-label={fav ? "Tirar das favoritas" : "Favoritar"} title={fav ? "Tirar das favoritas" : "Favoritar"} onClick={() => acoes.favoritar(aula.n)}><Star size={19} /></button>
+          <button className="ac" aria-expanded={notas} aria-label="Anotações" title="Anotações" onClick={() => setNotas(!notas)}><NotebookPen size={19} aria-hidden="true" /><span className="txt">Anotações</span></button>
+          <Cronometro />
+          <button className="ac pri" aria-label={foco ? "Sair" : "Apresentar"} onClick={apresentar}>{foco ? <Minimize size={19} aria-hidden="true" /> : <Maximize size={19} aria-hidden="true" />}<span className="txt">{foco ? "Sair" : "Apresentar"}</span></button>
+        </div>
+      </div>
+
+      <div className={`meio ${notas ? "com-notas" : ""}`}>
+        <main className="palco"><section className="etapa" key={k}>{etapas[k].corpo}</section></main>
+        {notas && (
+          <aside className="notas" aria-label="Anotações">
+            <div><h2>Anotações</h2><button className="ic" aria-label="Fechar as anotações" onClick={() => setNotas(false)}><X size={20} /></button></div>
+            <textarea id="nota" aria-label={`Anotações da Aula ${aula.n}`} autoFocus placeholder="Escreva aqui. É salvo sozinho." value={e.notas[aula.n] ?? ""} onChange={(x) => acoes.anotar(aula.n, x.target.value)} />
+            <p>Ficam só neste navegador.</p>
+          </aside>
+        )}
+      </div>
+
+      <div className="pe" ref={pe}>
+        {indice && <div className="indice" ref={lista} role="group" aria-label="Etapas da aula">{etapas.map((x, i) => <a key={i} href={url(i)} aria-current={i === k ? "step" : undefined} onClick={() => setIndice(false)}><i className={vistas.includes(i) ? "vista" : ""}>{i + 1}</i><span>{x.t}</span>{icone(x.t)}</a>)}</div>}
+        <a className="vo" href={antes} aria-disabled={antes ? undefined : true}><ArrowLeft size={19} aria-hidden="true" /><span className="txt">Voltar</span></a>
+        <button className="onde" aria-expanded={indice} onClick={() => setIndice(!indice)}>
+          <span><b>Etapa {k + 1} de {total}</b><em>{etapas[k].t}</em><ChevronUp size={18} aria-hidden="true" /></span>
+          <i className="barra"><b style={{ width: `${((k + 1) / total) * 100}%` }} /></i>
+        </button>
+        {ultima
+          ? <a className="bt" href={depois} onClick={() => acoes.concluir(aula.n, total)}>{feita ? (proxima ? "Próxima aula" : "Ver aulas") : "Concluir aula"}{feita ? <ArrowRight size={19} aria-hidden="true" /> : <Check size={19} aria-hidden="true" />}</a>
+          : <a className="bt" href={depois}>Avançar<ArrowRight size={19} aria-hidden="true" /></a>}
+      </div>
+    </>
+  );
+}

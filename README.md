@@ -26,8 +26,10 @@ Abra o endereço que aparecer no terminal, em geral http://localhost:5173/salahu
 | `src/dados/` | Cronograma e textos da disciplina, conforme o plano de ensino |
 | `src/aulas/` | Aulas com simulações próprias (`so01.tsx`, `so02.tsx`) e a aula padrão (`padrao.tsx`) |
 | `src/simuladores/` | Simuladores e a lógica deles, com testes |
-| `src/componentes/` | Telas e peças usadas por várias aulas |
-| `src/estilos/` | Cores e visual |
+| `src/telas/` | Menu lateral, lista de aulas, tela da aula e cronômetro |
+| `src/componentes/` | Peças usadas por várias aulas |
+| `src/estado.ts` | Progresso, favoritas, anotações e tema, salvos só no navegador |
+| `src/estilos/` | Cores (`index.css`), telas (`telas.css`) e conteúdo das aulas (`aulas.css`) |
 
 ## Criar uma aula com simulações
 
