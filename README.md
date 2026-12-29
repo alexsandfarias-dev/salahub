@@ -28,6 +28,7 @@ Abra o endereço que aparecer no terminal, em geral http://localhost:5173/salahu
 | `src/simuladores/` | Simuladores e a lógica deles, com testes |
 | `src/telas/` | Menu lateral, lista de aulas, tela da aula, login, perfil e privacidade |
 | `src/conta/` | Login e banco de dados. A configuração do Firebase fica em `config.ts` |
+| `src/dados/atividades.ts` | Perguntas da atividade obrigatória de cada aula, sem as respostas |
 | `firestore.rules` | Regras do banco: cada pessoa só acessa a própria ficha |
 | `src/componentes/` | Peças usadas por várias aulas. Em `recursos.tsx`: quadrinhos, carrossel, cartões, mapa mental e resumo narrado. Em `atividades.tsx`: roteiro, equipes, debate, perguntas sorteadas e entrega |
 | `src/estado.ts` | Progresso, favoritas e anotações, salvos na conta |
@@ -46,6 +47,10 @@ Quem abre o site vê a tela de login. As aulas aparecem depois de entrar. Só en
 O e-mail do administrador aparece em dois lugares, que precisam ser iguais: `src/conta/config.ts` e `firestore.rules`. Quando as regras mudarem, publique-as no Firebase antes de publicar o site.
 
 Isso controla o acesso às telas e ao banco, mas não protege segredos: o repositório e os arquivos do site são públicos.
+
+## Atividade obrigatória
+
+Cada aula termina com 10 perguntas. Com 6,0 ou mais, a próxima abre. A nota não conta para N1 e N2. O administrador pode abrir a aula seguinte à mão, só para quem perdeu a data ou não alcançou a nota (campo `ate` na coleção `turma`). O gabarito fica só no banco, na coleção `gabaritos` (documento com o número da aula, campo `r`, como `a-c-b-...`), e quem corrige são as regras do banco. Para criar a atividade de uma aula, escreva as perguntas em `src/dados/atividades.ts` e cadastre o gabarito no Firebase.
 
 ## Ligar o Firebase
 

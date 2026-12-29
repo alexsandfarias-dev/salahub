@@ -77,11 +77,11 @@ export function comConta(uid: string, servico: Servico) {
 export function soltarConta() { conta?.parar(); conta = null; pendente = {}; clearTimeout(relogio); }
 
 export const acoes = {
-  visitar(aula: number, etapa: number) {
-    if (estado.vistas[aula]?.includes(etapa) && estado.ultima[aula] === etapa && estado.recente === aula) return;
-    mudar({ vistas: { [aula]: [etapa] }, ultima: { [aula]: etapa }, recente: aula });
+  /** "vista" é falso na atividade obrigatória, que só conta depois da nota mínima. */
+  visitar(aula: number, etapa: number, vista = true) {
+    if ((!vista || estado.vistas[aula]?.includes(etapa)) && estado.ultima[aula] === etapa && estado.recente === aula) return;
+    mudar({ ...(vista ? { vistas: { [aula]: [etapa] } } : {}), ultima: { [aula]: etapa }, recente: aula });
   },
-  concluir: (aula: number, total: number) => mudar({ vistas: { [aula]: Array.from({ length: total }, (_, i) => i) } }),
   favoritar: (aula: number) => mudar({ favoritas: { [aula]: !estado.favoritas[aula] } }),
   anotar: (aula: number, texto: string) => mudar({ notas: { [aula]: texto } }),
   tema(tema: Tema) { guardar(CHAVE_TEMA, tema); por({ tema }); },

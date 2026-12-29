@@ -59,6 +59,8 @@ const Metodologia = () => (
     <p>O plano da disciplina prevê aulas expositivas dialogadas e aprendizagem baseada em times (TBL). Também podem ser usados estudo de caso, problemas e estudo antes da aula.</p>
     <h2>Atividades que você vai encontrar</h2>
     <Lista itens={[<><b>Em equipe:</b> estudos de caso, seminários e debates.</>, <><b>Turma toda:</b> perguntas e respostas.</>, <><b>Individuais:</b> questionários e exercícios.</>, <><b>Google Sala de Aula:</b> entrega das questões de cada aula.</>]} />
+    <h2>Atividade on-line obrigatória</h2>
+    <p>Cada aula termina com 10 perguntas, que você responde aqui no SalaHub. Com nota 6,0 ou mais, a aula seguinte abre. Abaixo disso, reveja o conteúdo e tente de novo depois de 5 minutos. Essa nota não conta para a N1 nem para a N2. As aulas abrem na ordem, e uma unidade só começa quando a anterior termina.</p>
     <h2>Antes e depois da aula</h2>
     <p>No fim de cada aula há leituras indicadas, para você se aprofundar. As aulas com simuladores trazem também cartões de estudo e um resumo narrado.</p>
   </>

@@ -1,7 +1,7 @@
-import { ArrowLeft, ArrowRight, Check, ChevronUp, FlaskConical, Maximize, Menu, Minimize, NotebookPen, PencilLine, Star, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronUp, FlaskConical, Lock, Maximize, Menu, Minimize, NotebookPen, PencilLine, Star, X } from "lucide-react";
 import { Fragment, useEffect, useRef, useState } from "react";
-import { useSessao } from "../conta";
-import { acoes, progresso, useEstado } from "../estado";
+import { useAbertas, useSessao } from "../conta";
+import { acoes, useEstado } from "../estado";
 import { unidadeDo } from "../dados/unidades";
 import type { Aula, Etapa } from "../tipos";
 import { Cronometro } from "./Cronometro";
@@ -10,15 +10,16 @@ interface Props { aula: Aula; proxima?: Aula; etapas: Etapa[]; etapa: number; me
 const icone = (t: string) => (t.startsWith("Simulador") ? <FlaskConical size={17} aria-label="Simulador" /> : /^(Atividade|Verifique|Questões|Exercícios)/.test(t) ? <PencilLine size={17} aria-label="Atividade" /> : null);
 
 export function TelaAula({ aula, proxima, etapas, etapa, menu }: Props) {
-  const e = useEstado(), { usuario } = useSessao();
+  const e = useEstado(), { usuario } = useSessao(), abre = useAbertas();
   const total = etapas.length, k = Math.min(total - 1, Math.max(0, etapa)), ultima = k === total - 1;
   const url = (i: number) => `#so-${aula.n}-${i + 1}`;
-  const antes = k ? url(k - 1) : undefined, depois = ultima ? (proxima ? `#so-${proxima.n}` : "#aulas") : url(k + 1);
+  const antes = k ? url(k - 1) : undefined, segue = abre(aula.n + 1);
+  const depois = ultima ? (!segue ? undefined : proxima ? `#so-${proxima.n}` : "#aulas") : url(k + 1);
   const [foco, setFoco] = useState(false), [indice, setIndice] = useState(false), [notas, setNotas] = useState(false);
   const pe = useRef<HTMLDivElement>(null), lista = useRef<HTMLDivElement>(null);
-  const fav = !!e.favoritas[aula.n], vistas = e.vistas[aula.n] ?? [], feita = progresso(e, aula.n, total) === 100;
+  const fav = !!e.favoritas[aula.n], vistas = e.vistas[aula.n] ?? [];
 
-  useEffect(() => { document.title = `Aula ${aula.n}: ${etapas[k].t} | SalaHub`; acoes.visitar(aula.n, k); setIndice(false); }, [aula, etapas, k]);
+  useEffect(() => { document.title = `Aula ${aula.n}: ${etapas[k].t} | SalaHub`; acoes.visitar(aula.n, k, !ultima || segue); setIndice(false); }, [aula, etapas, k, ultima, segue]);
 
   // Setas do teclado e passador de slides.
   useEffect(() => {
@@ -83,7 +84,7 @@ export function TelaAula({ aula, proxima, etapas, etapa, menu }: Props) {
           <i className="barra"><b style={{ width: `${((k + 1) / total) * 100}%` }} /></i>
         </button>
         {ultima
-          ? <a className="bt" href={depois} onClick={() => acoes.concluir(aula.n, total)}>{feita ? (proxima ? "Próxima aula" : "Ver aulas") : "Concluir aula"}{feita ? <ArrowRight size={19} aria-hidden="true" /> : <Check size={19} aria-hidden="true" />}</a>
+          ? <a className="bt" href={depois} aria-disabled={segue ? undefined : true}>{proxima ? "Próxima aula" : "Ver aulas"}{segue ? <ArrowRight size={19} aria-hidden="true" /> : <Lock size={18} aria-label="fechada" />}</a>
           : <a className="bt" href={depois}>Avançar<ArrowRight size={19} aria-hidden="true" /></a>}
       </div>
     </>

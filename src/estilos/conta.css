@@ -97,6 +97,8 @@
 .alunos small{display:block;color:var(--mut);font-size:15px;line-height:1.35;overflow-wrap:anywhere}
 .painel .caixa>.vo{margin-bottom:8px}
 .alunos button{min-height:44px;padding:6px 14px;justify-content:center}
+.alunos .abrir{min-height:36px;margin-top:6px;padding:4px 12px;border:1px solid var(--acc);border-radius:8px;background:none;color:var(--acc);font-size:15px;font-weight:var(--medio)}
+.alunos .abrir:hover{background:var(--sel)}
 .selo{display:inline-block;padding:3px 10px;border-radius:7px;font-size:15px;font-weight:var(--medio);background:var(--hov)}
 .selo.turma{background:color-mix(in srgb,var(--ok) 18%,var(--bg))}
 .selo.fora{background:color-mix(in srgb,var(--gold) 30%,var(--bg))}
@@ -169,4 +171,26 @@
 .avatar.grande{width:64px;height:64px;font-size:23px}
 .quem{gap:14px}
 }
+}
+
+/* Atividade obrigatória */
+@layer components {
+.pergunta{border:0;border-top:1px solid var(--line);margin:0;padding:18px 0 14px}
+.pergunta legend{float:left;width:100%;padding:0;margin-bottom:10px;font-weight:var(--forte);line-height:1.4}
+.pergunta label{clear:both;display:flex;gap:12px;align-items:flex-start;padding:9px 12px;border-radius:9px;cursor:pointer;line-height:1.4}
+.pergunta label:hover{background:var(--soft)}
+.pergunta label:has(:checked){background:var(--sel)}
+.pergunta input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--btn)}
+.resultado{display:grid;justify-items:center;text-align:center;gap:12px;padding:24px 0}
+.resultado>svg{color:var(--acc)}
+.resultado .lead{margin:0 0 8px;max-width:52ch}
+.nota-g{font-size:72px!important;line-height:1!important;font-weight:var(--forte);color:var(--acc);font-variant-numeric:tabular-nums}
+.nota-g.baixa{color:var(--erro)}
+.quando{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:10px;background:var(--soft);font-weight:var(--medio)}
+.etapa .faltam{padding:0;list-style:none}
+.cartao.fechada{background:none}
+.cartao.fechada h2,.cartao.fechada .ocs{color:var(--mut)}
+.cart-pe svg{display:inline;vertical-align:-3px;margin-right:6px}
+.notas-de span{display:inline-block;margin-right:14px}
+.notas-de .abaixo b{color:var(--erro)}
 }

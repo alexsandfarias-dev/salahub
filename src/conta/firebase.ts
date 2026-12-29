@@ -3,9 +3,10 @@ import {
   browserLocalPersistence, browserSessionPersistence, connectAuthEmulator, createUserWithEmailAndPassword, deleteUser, EmailAuthProvider, getAuth, GoogleAuthProvider,
   onAuthStateChanged, reauthenticateWithCredential, reauthenticateWithPopup, sendEmailVerification, sendPasswordResetEmail, setPersistence, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile, type User,
 } from "firebase/auth";
-import { arrayUnion, collection, connectFirestoreEmulator, deleteDoc, doc, getFirestore, onSnapshot, serverTimestamp, setDoc, writeBatch } from "firebase/firestore";
+import { arrayUnion, collection, getDocs, query, runTransaction, where, connectFirestoreEmulator, deleteDoc, doc, getFirestore, onSnapshot, serverTimestamp, setDoc, updateDoc, writeBatch } from "firebase/firestore";
 import { lerFicha, type Ficha } from "../turma";
 import { soltarConta } from "../estado";
+import type { Notas } from "../atividade";
 import { administrador, firebaseConfig } from "./config";
 import type { Dados, Gravacao, Servico, Usuario } from "./tipos";
 
@@ -36,6 +37,8 @@ export function criar(): Servico {
     if (!u?.email) return;
     await setDoc(doc(banco, "cadastros", u.uid), { nome: (u.displayName ?? "").slice(0, 80), email: u.email.toLowerCase(), confirmado: u.emailVerified, google: !usuario(u).temSenha, acesso: serverTimestamp(), ...ficha }, { merge: true });
   };
+  const prova = (uid: string, aula: number) => doc(banco, "atividades", `${uid}_${aula}`), minhas = (uid: string) => query(collection(banco, "atividades"), where("uid", "==", uid));
+  const lerNota = (x: Record<string, any>) => ({ nota: Number(x.nota), melhor: Number(x.melhor), tentativas: Number(x.tentativas), em: x.em?.toDate?.() ?? null });
   let avisar: (u: Usuario | null) => void = () => {};
   return {
     observar(f) { avisar = f; return onAuthStateChanged(auth, (u) => f(u && usuario(u))); },
@@ -52,12 +55,12 @@ export function criar(): Servico {
       void (auth.currentUser?.getIdToken(true) ?? Promise.reject()).then(() => {
         if (!vale) return;
         void registrar().catch(() => {});
-        if (u.email.toLowerCase() === administrador) { f("administrador"); return; }
-        parar = onSnapshot(turma(u.email), { includeMetadataChanges: true }, (s) => { if (!s.metadata.fromCache) f(s.exists() ? "aluno" : null); }, falhou);
+        if (u.email.toLowerCase() === administrador) { f("administrador", 1); return; }
+        parar = onSnapshot(turma(u.email), { includeMetadataChanges: true }, (s) => { if (!s.metadata.fromCache) f(s.exists() ? "aluno" : null, Number(s.data()?.ate ?? 1)); }, falhou);
       }).catch(() => { if (vale) falhou(); });
       return () => { vale = false; parar(); };
     },
-    ouvirTurma: (f, falhou) => onSnapshot(collection(banco, "turma"), (q) => f(q.docs.map((d) => ({ email: d.id, nome: String(d.data().nome ?? "") }))), falhou),
+    ouvirTurma: (f, falhou) => onSnapshot(collection(banco, "turma"), (q) => f(q.docs.map((d) => ({ email: d.id, nome: String(d.data().nome ?? ""), ate: Number(d.data().ate ?? 1) }))), falhou),
     ouvirCadastros: (f, falhou) => onSnapshot(collection(banco, "cadastros"), (q) => f(q.docs.map((d) => { const x = d.data({ serverTimestamps: "estimate" }); return { uid: d.id, nome: String(x.nome ?? ""), email: String(x.email ?? ""), confirmado: x.confirmado === true, google: x.google === true, acesso: x.acesso?.toDate?.() ?? null, ficha: lerFicha(x) }; })), falhou),
     registrar,
     ouvirFicha: (uid, f, falhou) => onSnapshot(doc(banco, "cadastros", uid), { includeMetadataChanges: true }, (s) => { if (!s.metadata.fromCache) f(lerFicha(s.data())); }, falhou),
@@ -68,6 +71,25 @@ export function criar(): Servico {
         await lote.commit();
       }
     },
+    ouvirNotas: (uid, f, falhou) => onSnapshot(minhas(uid), { includeMetadataChanges: true }, (q) => { if (!q.metadata.fromCache) f(Object.fromEntries(q.docs.map((d) => [d.data().aula, lerNota(d.data())])) as Notas); }, falhou),
+    ouvirTodasNotas: (f, falhou) => onSnapshot(collection(banco, "atividades"), (q) => {
+      const m = new Map<string, Notas>();
+      q.docs.forEach((d) => { const x = d.data(); m.set(x.uid, { ...m.get(x.uid), [x.aula]: lerNota(x) }); });
+      f(m);
+    }, falhou),
+    // Com transação, nada aparece na tela antes de o banco aceitar.
+    responder: (uid, aula, respostas, antes) => runTransaction(banco, async (t) => { t.set(prova(uid, aula), { uid, aula, respostas, nota: -1, melhor: antes?.melhor ?? 0, tentativas: (antes?.tentativas ?? 0) + 1, em: serverTimestamp() }); }),
+    // O site não conhece o gabarito. Ele propõe uma nota, e as regras do banco só aceitam a que bate com os acertos.
+    async corrigir(uid, aula) {
+      for (let nota = 10; nota >= 0; nota--) {
+        try {
+          await runTransaction(banco, async (t) => { const d = (await t.get(prova(uid, aula))).data(); if (d?.nota === -1) t.update(prova(uid, aula), { nota, melhor: Math.max(nota, d.melhor) }); });
+          return;
+        } catch (e) { if ((e as { code?: string }).code !== "permission-denied") throw e; }
+      }
+      throw Object.assign(new Error(), { code: "salahub/sem-gabarito" });
+    },
+    abrirAte: (email, aula) => updateDoc(turma(email), { ate: aula }),
     remover: (email) => deleteDoc(turma(email)),
     sair: () => signOut(auth),
     async renomear(nome) { if (auth.currentUser) { await updateProfile(auth.currentUser, { displayName: nome }); void registrar().catch(() => {}); } },
@@ -77,6 +99,7 @@ export function criar(): Servico {
       if (usuario(u).temSenha) await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, senha));
       else await reauthenticateWithPopup(u, google());
       soltarConta();
+      await Promise.all((await getDocs(minhas(u.uid))).docs.map((d) => deleteDoc(d.ref)));
       await deleteDoc(ficha(u.uid));
       await deleteDoc(doc(banco, "cadastros", u.uid));
       await deleteUser(u);

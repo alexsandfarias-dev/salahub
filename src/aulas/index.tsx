@@ -1,3 +1,4 @@
+import { AtividadeFinal } from "../telas/AtividadeFinal";
 import type { Aula, Etapa } from "../tipos";
 import { montar } from "./padrao";
 import { so01 } from "./so01";
@@ -24,7 +25,10 @@ const montadas = new Map<number, Etapa[]>();
 
 export const temSimulacoes = (a: Aula) => a.n in proprias;
 export const etapasDa = (a: Aula): Etapa[] => {
-  if (!montadas.has(a.n)) montadas.set(a.n, nomear(a, proprias[a.n] ?? montar(a)));
+  if (!montadas.has(a.n)) {
+    const x = nomear(a, proprias[a.n] ?? montar(a));
+    montadas.set(a.n, [...x, { t: "Atividade obrigatória", parte: "Para abrir a próxima aula", corpo: <AtividadeFinal aula={a} antes={x.length} titulos={x.map((e) => e.t)} /> }]);
+  }
   return montadas.get(a.n)!;
 };
 export const inicioDo = (a: Aula, oc: number) => etapasDa(a).findIndex((e) => e.oc === oc) + 1;

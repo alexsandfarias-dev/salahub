@@ -1,3 +1,4 @@
+import type { Nota, Notas } from "../atividade";
 import type { Mudanca } from "../progresso";
 import type { Aluno, Cadastro, Ficha } from "../turma";
 
@@ -17,14 +18,23 @@ export interface Servico {
   /** Busca a situação atual da pessoa e avisa quem está observando. */
   atualizar(): Promise<void>;
   /** Diz se a pessoa está na turma, agora e a cada mudança. Null quer dizer que não está. */
-  acesso(u: Usuario, f: (p: Papel | null) => void, falhou: () => void): () => void;
+  acesso(u: Usuario, f: (p: Papel | null, ate: number) => void, falhou: () => void): () => void;
   ouvirTurma(f: (l: Aluno[]) => void, falhou: () => void): () => void;
   ouvirCadastros(f: (l: Cadastro[]) => void, falhou: () => void): () => void;
   /** Anota que a pessoa tem conta, para o painel do administrador. */
   registrar(ficha?: Ficha): Promise<void>;
   ouvirFicha(uid: string, f: (x: Ficha) => void, falhou: () => void): () => void;
   incluir(l: Aluno[]): Promise<void>;
+  /** Abre as aulas até esta para um aluno. */
+  abrirAte(email: string, aula: number): Promise<void>;
   remover(email: string): Promise<void>;
+  ouvirNotas(uid: string, f: (n: Notas) => void, falhou: () => void): () => void;
+  /** Para o painel: as notas de todos, por pessoa. */
+  ouvirTodasNotas(f: (n: Map<string, Notas>) => void, falhou: () => void): () => void;
+  /** Envia as respostas ("a" a "d", uma por pergunta). */
+  responder(uid: string, aula: number, respostas: string[], antes: Nota | undefined): Promise<void>;
+  /** Pede a nota da última tentativa. */
+  corrigir(uid: string, aula: number): Promise<void>;
   sair(): Promise<void>;
   renomear(nome: string): Promise<void>;
   /** Apaga os dados e a conta. Pede a senha, ou o Google, outra vez. */

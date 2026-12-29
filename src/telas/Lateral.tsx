@@ -1,8 +1,8 @@
-import { CalendarDays, Check, ChevronDown, LayoutGrid, Moon, Search, ShieldCheck, Sun, X } from "lucide-react";
+import { CalendarDays, Check, ChevronDown, LayoutGrid, Lock, Moon, Search, ShieldCheck, Sun, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { etapasDa, inicioDo } from "../aulas";
 import { buscar } from "../busca";
-import { useSessao } from "../conta";
+import { useAbertas, useSessao } from "../conta";
 import { so } from "../dados/so";
 import { porUnidade, unidadeDo } from "../dados/unidades";
 import { acoes, progresso, useEstado } from "../estado";
@@ -10,7 +10,7 @@ import { ehAula, type Aula } from "../tipos";
 import { Avatar } from "./Moldura";
 
 export function Lateral({ aulas, atual, oc, perfil, plano, painel, aberta, fechar }: { aulas: Aula[]; atual?: number; oc?: number; perfil: boolean; plano: boolean; painel: boolean; aberta: boolean; fechar: () => void }) {
-  const e = useEstado(), { usuario, papel } = useSessao();
+  const e = useEstado(), { usuario, papel } = useSessao(), abre = useAbertas();
   const [q, setQ] = useState("");
   const campo = useRef<HTMLInputElement>(null), raiz = useRef<HTMLElement>(null);
   const unidades = useMemo(() => porUnidade(aulas), [aulas]);
@@ -64,7 +64,7 @@ export function Lateral({ aulas, atual, oc, perfil, plano, painel, aberta, fecha
                   <button aria-expanded={on} onClick={() => setAbertas(on ? abertas.filter((x) => x !== u.nome) : [...abertas, u.nome])}><span><small>{num}</small>{nome}</span><ChevronDown size={18} aria-hidden="true" /></button>
                   {on && u.itens.map(({ aula: a, num, titulo }) => {
                     const feita = progresso(e, a.n, etapasDa(a).length) === 100, aqui = oc ? oc === num : a.n === atual;
-                    return <a key={num} className="lat-aula" href={`#so-${a.n}${num === a.oc[0].num ? "" : `-${inicioDo(a, num)}`}`} aria-current={aqui ? "page" : undefined} onClick={sair}><span><small><b>OC {num}</b>Aula {a.n}, {a.data}{feita && <Check size={15} aria-label="Concluída" />}</small>{titulo}</span></a>;
+                    return <a key={num} className="lat-aula" href={`#so-${a.n}${num === a.oc[0].num ? "" : `-${inicioDo(a, num)}`}`} aria-current={aqui ? "page" : undefined} onClick={sair}><span><small><b>OC {num}</b>Aula {a.n}, {a.data}{feita ? <Check size={15} aria-label="Concluída" /> : !abre(a.n) && <Lock size={13} aria-label="Fechada" />}</small>{titulo}</span></a>;
                   })}
                 </div>
               );

@@ -124,7 +124,7 @@ footer{margin-top:auto;padding-top:36px;font-size:14px;color:var(--mut)}
 .pe{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:clamp(10px,2vw,24px);min-height:74px;padding:12px clamp(12px,2vw,24px);background:var(--bg);border-top:1px solid var(--line)}
 .vo{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 18px;border:1px solid var(--bor);border-radius:10px;color:var(--ink);font-weight:var(--medio);text-decoration:none}
 .vo:hover{background:var(--soft)}
-.vo[aria-disabled]{opacity:.4;pointer-events:none}
+.vo[aria-disabled],.bt[aria-disabled]{opacity:.4;pointer-events:none}
 .onde{flex:1;border:0;background:none;border-radius:8px;padding:6px 10px;text-align:left;min-height:48px}
 .onde:hover{background:var(--soft)}
 .onde span{display:flex;align-items:center;gap:10px;margin-bottom:5px;white-space:nowrap;font-size:15px}

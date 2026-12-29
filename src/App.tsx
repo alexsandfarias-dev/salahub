@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { etapasDa } from "./aulas";
-import { contasLigadas, useSessao } from "./conta";
+import { contasLigadas, useAbertas, useSessao } from "./conta";
 import { so } from "./dados/so";
 import { useEstado } from "./estado";
 import { Aulas } from "./telas/Aulas";
+import { Bloqueada } from "./telas/Bloqueada";
 import { Entrar, type ModoEntrar } from "./telas/Entrar";
 import { Espera } from "./telas/Espera";
 import { Lateral } from "./telas/Lateral";
@@ -32,7 +33,7 @@ const useEndereco = () => {
 export function App() {
   const h = useEndereco(), m = h.match(/^so-(\d+)(?:-(\d+))?$/);
   const aula = m ? aulas[Number(m[1]) - 1] : undefined;
-  const { tema } = useEstado(), { fase, papel } = useSessao();
+  const { tema } = useEstado(), { fase, papel } = useSessao(), abre = useAbertas();
   const [gaveta, setGaveta] = useState(false);
   const [recolhida, setRecolhida] = useState(false);
 
@@ -62,7 +63,9 @@ export function App() {
       <Lateral aulas={aulas} atual={aula?.n} oc={aula && etapasDa(aula)[m![2] ? Number(m![2]) - 1 : 0]?.oc} perfil={perfil} plano={h === "plano"} painel={h === "painel"} aberta={gaveta} fechar={() => setGaveta(false)} />
       {gaveta && <button className="fundo" aria-label="Fechar o menu" onClick={() => setGaveta(false)} />}
       <div className="area">
-        {aula
+        {aula && !abre(aula.n)
+          ? <Bloqueada aula={aula} aulas={aulas} menu={menu} />
+          : aula
           ? <TelaAula key={aula.n} aula={aula} proxima={aulas[aula.n]} etapas={etapasDa(aula)} etapa={m![2] ? Number(m![2]) - 1 : 0} menu={menu} />
           : h === "painel" && papel === "administrador" ? <Painel menu={menu} /> : h === "plano" ? <Plano menu={menu} /> : perfil ? <Perfil aulas={aulas} menu={menu} /> : <Aulas aulas={aulas} menu={menu} />}
       </div>
