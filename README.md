@@ -35,7 +35,7 @@ Na página de aulas, escolha um tema ou selecione **Continue de onde parou** par
 
 ## Autoria e direitos autorais
 
-**Criação e autoria do SalaHub — Prof. Alexsand F. de Souza.**
+**Criação e autoria do SalaHub - Prof. Alexsand F. de Souza.**
 
 © Prof. Alexsand F. de Souza. Todos os direitos reservados sobre o código e os materiais didáticos originais de sua autoria. Materiais e componentes de terceiros seguem suas próprias licenças e condições de uso.
 
