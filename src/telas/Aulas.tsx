@@ -1,6 +1,7 @@
 import { ArrowRight, Check, Menu, Star } from "lucide-react";
 import { useState } from "react";
 import { etapasDa, temSimulacoes } from "../aulas";
+import { contasLigadas, useSessao } from "../conta";
 import { so } from "../dados/so";
 import { acoes, progresso, useEstado } from "../estado";
 import type { Aula } from "../tipos";
@@ -10,9 +11,9 @@ type Filtro = (typeof FILTROS)[number];
 const VAZIO: Record<Filtro, string> = { Todas: "", "Em andamento": "Nenhuma aula em andamento. Abra uma aula para começar.", Concluídas: "Nenhuma aula concluída ainda.", Favoritas: "Nenhuma favorita ainda. Use a estrela de uma aula para guardá-la aqui." };
 
 export function Aulas({ aulas, menu }: { aulas: Aula[]; menu: () => void }) {
-  const e = useEstado();
+  const e = useEstado(), { fase, usuario } = useSessao();
   const [filtro, setFiltro] = useState<Filtro>("Todas");
-  const itens = aulas.map((a) => { const total = etapasDa(a).length; return { a, total, p: progresso(e, a.n, total), fav: e.favoritas.includes(a.n) }; });
+  const itens = aulas.map((a) => { const total = etapasDa(a).length; return { a, total, p: progresso(e, a.n, total), fav: !!e.favoritas[a.n] }; });
   const passa = (f: Filtro) => itens.filter((x) => (f === "Todas" ? true : f === "Favoritas" ? x.fav : f === "Concluídas" ? x.p === 100 : x.p > 0 && x.p < 100));
   const lista = passa(filtro);
 
@@ -25,8 +26,11 @@ export function Aulas({ aulas, menu }: { aulas: Aula[]; menu: () => void }) {
   return (
     <main className="pag">
       <div className="pag-topo"><button className="ic" aria-label="Menu" onClick={menu}><Menu size={21} /></button></div>
-      <h1>{so.nome}</h1>
-      <p className="sub">Semestre {so.semestre}, {so.dia}</p>
+      <h1>{usuario ? `Olá, ${usuario.nome.trim().split(/\s+/)[0] || "que bom ver você"}` : so.nome}</h1>
+      <p className="sub">{usuario && `${so.nome}, `}{usuario ? "semestre" : "Semestre"} {so.semestre}, {so.dia}</p>
+
+      {usuario && e.temLocal && e.carregado && <div className="faixa"><p><b>Há progresso de antes do login neste navegador.</b> Se for seu, traga para a sua conta.</p><div><button className="bt" onClick={acoes.trazerLocal}>Trazer para a conta</button><button className="vo" onClick={acoes.naoTrazer}>Não é meu</button></div></div>}
+      {contasLigadas && (fase === "fora" || fase === "falhou") && <div className="faixa"><p><b>Estude em qualquer aparelho.</b> Com uma conta, seu progresso e suas anotações acompanham você.</p><div><a className="bt" href="#cadastro">Criar conta</a><a className="vo" href="#entrar">Entrar</a></div></div>}
 
       <a className="seguir" href={`#so-${alvo.a.n}${etapa ? `-${etapa + 1}` : ""}`}>
         <div><small>{alvo.p === 100 ? "Você concluiu todas as aulas" : alvo.p ? "Continue de onde parou" : recente ? "Próxima aula" : "Comece por aqui"}</small><strong>Aula {alvo.a.n}: {alvo.a.titulo}</strong>{alvo.p > 0 && alvo.p < 100 && <span>Etapa {etapa + 1} de {alvo.total}: {etapasDa(alvo.a)[etapa].t}</span>}</div>
@@ -45,7 +49,7 @@ export function Aulas({ aulas, menu }: { aulas: Aula[]; menu: () => void }) {
           </li>
         ))}</ul>
       ) : <p className="vazio">{VAZIO[filtro]}</p>}
-      <footer>Prof. Alexsander Farias. O progresso e as anotações ficam só neste navegador.</footer>
+      <footer>Prof. Alexsander Farias. {usuario ? "O progresso e as anotações ficam na sua conta." : "O progresso e as anotações ficam só neste navegador."} <a href="#privacidade">Privacidade</a></footer>
     </main>
   );
 }

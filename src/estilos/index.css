@@ -3,6 +3,7 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 @import "./aulas.css";
 @import "./telas.css";
+@import "./conta.css";
 
 /* Cores do SalaHub, também disponíveis no Tailwind: bg-soft, text-acc, border-line... */
 @theme inline {
@@ -19,21 +20,24 @@
 /* light-dark(claro, escuro) */
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#fff,#111718);
-  --lat:light-dark(#f7f8f8,#0c1112);
-  --ink:light-dark(#1a2628,#e6eceb);
-  --mut:light-dark(#566568,#a3b1b1);
-  --soft:light-dark(#eff4f3,#1b2425);
-  --hov:light-dark(#edf0f0,#192122);
+  --bg:light-dark(#fffefc,#1a1918);
+  --pag:light-dark(#f5f2ec,#100f0e);
+  --erro:light-dark(#a3271f,#ff9d92);
+  --lat:light-dark(#fcfaf6,#141312);
+  --ink:light-dark(#221f1b,#ece8e2);
+  --mut:light-dark(#625b52,#b2aaa0);
+  --soft:light-dark(#f3efe8,#262422);
+  --hov:light-dark(#f1ece3,#24221f);
   --sel:light-dark(#dcecea,#17383a);
-  --line:light-dark(#e1e6e6,#2a3637);
-  --bor:light-dark(#b9c4c5,#4a5a5b);
+  --line:light-dark(#e5dfd5,#383430);
+  --bor:light-dark(#bfb6a9,#5c554d);
   --acc:light-dark(#0b625d,#6fd3c9);
   --btn:#0b6761;
   --btn2:#084f4b;
   --deep:#0b4f4c;
   --gold:#f0b43c;
-  --som:0 12px 32px light-dark(#1a262829,#000a);
+  --som2:0 10px 26px light-dark(#4a3f2f14,#0000);
+  --som:0 12px 32px light-dark(#4a3f2f24,#000a);
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}

@@ -9,3 +9,8 @@ privado/
 *.pptx
 *.docx
 *.xlsx
+
+# Chaves secretas do Firebase
+*serviceAccount*.json
+*firebase-adminsdk*.json
+.env*

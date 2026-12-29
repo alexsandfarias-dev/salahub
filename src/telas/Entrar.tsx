@@ -1,0 +1,73 @@
+import { Check, Eye, EyeOff } from "lucide-react";
+import { useEffect, useState, type FormEvent } from "react";
+import { conta, demonstracao, mensagem, useSessao } from "../conta";
+import { Marca, Voltar } from "./Moldura";
+
+export type ModoEntrar = "entrar" | "cadastro" | "senha";
+const TEXTO: Record<ModoEntrar, [string, string, string]> = {
+  entrar: ["Entre na sua conta", "Continue as aulas de onde parou, em qualquer aparelho.", "Entrar"],
+  cadastro: ["Crie sua conta", "Guarde seu progresso, suas favoritas e suas anotações.", "Criar conta"],
+  senha: ["Crie uma nova senha", "Informe seu e-mail e enviaremos um link.", "Enviar link"],
+};
+
+export function Entrar({ modo }: { modo: ModoEntrar }) {
+  const { fase } = useSessao();
+  const [nome, setNome] = useState(""), [email, setEmail] = useState(""), [senha, setSenha] = useState("");
+  const [ver, setVer] = useState(false), [manter, setManter] = useState(true);
+  const [erro, setErro] = useState(""), [ocupado, setOcupado] = useState(false), [enviado, setEnviado] = useState(false);
+  const [titulo, sub, acao] = TEXTO[modo];
+  useEffect(() => { document.title = `${titulo} | SalaHub`; setErro(""); setEnviado(false); setSenha(""); }, [modo, titulo]);
+  useEffect(() => { if (fase === "dentro") location.hash = "aulas"; }, [fase]);
+
+  const tentar = async (f: () => Promise<void>) => {
+    setErro(""); setOcupado(true);
+    try { await f(); } catch (e) { setErro(mensagem(e) ?? ""); } finally { setOcupado(false); }
+  };
+  const enviar = (e: FormEvent) => {
+    e.preventDefault();
+    if (modo === "cadastro" && !nome.trim()) return setErro("Informe seu nome.");
+    if (modo === "cadastro" && senha.length < 8) return setErro("Use uma senha com pelo menos 8 caracteres.");
+    void tentar(async () => {
+      if (modo === "entrar") await conta.entrar(email, senha, manter);
+      else if (modo === "cadastro") await conta.cadastrar(nome, email, senha);
+      else { await conta.recuperar(email); setEnviado(true); }
+    });
+  };
+
+  return (
+    <div className="porta">
+      <main className="porta-form">
+        <Marca />
+        <div className="porta-meio">
+          <h1>{titulo}</h1><p className="sub">{sub}</p>
+          {demonstracao && <p className="demo">Esta é uma prévia. Invente um e-mail e uma senha: nada é enviado nem guardado.</p>}
+          {modo !== "senha" && <><button className="google" type="button" disabled={ocupado} onClick={() => tentar(() => conta.entrarGoogle(manter))}>Continuar com o Google</button><p className="ou"><span>ou use seu e-mail</span></p></>}
+          {enviado ? (
+            <div className="aviso" role="status"><Check size={20} aria-hidden="true" /><p>Se houver uma conta com <b>{email.trim()}</b>, o link chega em alguns minutos. Confira também a caixa de spam.</p></div>
+          ) : (
+            <form onSubmit={enviar}>
+              {modo === "cadastro" && <label>Nome<input id="nome" name="name" autoComplete="name" required maxLength={80} value={nome} onChange={(e) => setNome(e.target.value)} /></label>}
+              <label>E-mail<input id="email" name="email" type="email" autoComplete="email" required maxLength={120} value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+              {modo !== "senha" && (
+                <div className="campo"><label htmlFor="senha">Senha</label>{modo === "entrar" && <a href="#senha">Esqueci a senha</a>}
+                  <span className="com-olho"><input id="senha" name="password" type={ver ? "text" : "password"} autoComplete={modo === "entrar" ? "current-password" : "new-password"} required maxLength={100} aria-describedby={modo === "cadastro" ? "regra" : undefined} value={senha} onChange={(e) => setSenha(e.target.value)} /><button type="button" className="ic" aria-label={ver ? "Ocultar a senha" : "Mostrar a senha"} onClick={() => setVer(!ver)}>{ver ? <EyeOff size={20} /> : <Eye size={20} />}</button></span>
+                  {modo === "cadastro" && <small id="regra">Pelo menos 8 caracteres.</small>}</div>
+              )}
+              {modo === "entrar" && <label className="marcar"><input type="checkbox" checked={manter} onChange={(e) => setManter(e.target.checked)} /><span>Manter conectado<small>Desmarque em computador de uso comum.</small></span></label>}
+              {erro && <p className="erro" role="alert">{erro}</p>}
+              <button className="bt" disabled={ocupado}>{ocupado ? "Aguarde" : acao}</button>
+            </form>
+          )}
+          {erro && enviado && <p className="erro" role="alert">{erro}</p>}
+          <p className="troca">{modo === "entrar" ? <>Ainda não tem conta? <a href="#cadastro">Criar conta</a></> : <>Já tem conta? <a href="#entrar">Entrar</a></>}</p>
+          {modo !== "senha" && <p className="miudo">Ao continuar, você concorda com a <a href="#privacidade">Política de Privacidade</a>.</p>}
+        </div>
+        <Voltar>Continuar sem conta</Voltar>
+      </main>
+      <aside className="porta-arte" aria-hidden="true">
+        <div className="pilha arte"><div className="cam c0"><b>Usuário</b></div><div className="cam c1"><b>Aplicativos</b></div><div className="cam c2"><b>Sistema operacional</b></div><div className="cam c4"><b>Hardware</b></div></div>
+        <p>Aulas em etapas, com simuladores para testar cada ideia.</p>
+      </aside>
+    </div>
+  );
+}

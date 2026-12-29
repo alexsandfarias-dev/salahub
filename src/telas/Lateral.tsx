@@ -1,13 +1,15 @@
-import { Check, ChevronDown, LayoutGrid, Moon, Search, Sun, X } from "lucide-react";
+import { Check, ChevronDown, LayoutGrid, LogIn, Moon, Search, Sun, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { etapasDa } from "../aulas";
 import { buscar } from "../busca";
+import { contasLigadas, useSessao } from "../conta";
 import { so } from "../dados/so";
 import { acoes, progresso, useEstado } from "../estado";
 import { ehAula, type Aula } from "../tipos";
+import { Avatar } from "./Moldura";
 
-export function Lateral({ aulas, atual, aberta, fechar }: { aulas: Aula[]; atual?: number; aberta: boolean; fechar: () => void }) {
-  const e = useEstado();
+export function Lateral({ aulas, atual, perfil, aberta, fechar }: { aulas: Aula[]; atual?: number; perfil: boolean; aberta: boolean; fechar: () => void }) {
+  const e = useEstado(), { fase, usuario } = useSessao();
   const [q, setQ] = useState("");
   const campo = useRef<HTMLInputElement>(null), raiz = useRef<HTMLElement>(null);
   const unidades = useMemo(() => [...new Set(aulas.map((a) => a.bloco))].map((nome) => ({ nome, aulas: aulas.filter((a) => a.bloco === nome) })), [aulas]);
@@ -50,7 +52,7 @@ export function Lateral({ aulas, atual, aberta, fechar }: { aulas: Aula[]; atual
           </div>
         ) : (
           <>
-            <a className="lat-item" href="#aulas" aria-current={atual ? undefined : "page"} onClick={sair}><LayoutGrid size={19} aria-hidden="true" />Todas as aulas</a>
+            <a className="lat-item" href="#aulas" aria-current={atual || perfil ? undefined : "page"} onClick={sair}><LayoutGrid size={19} aria-hidden="true" />Todas as aulas</a>
             <p className="lat-rot">{so.nome}</p>
             {unidades.map((u) => {
               const on = abertas.includes(u.nome), [num, nome] = u.nome.split(": ");
@@ -69,7 +71,11 @@ export function Lateral({ aulas, atual, aberta, fechar }: { aulas: Aula[]; atual
           </>
         )}
       </nav>
+      <div className="lat-pe">
+        {usuario ? <a className="lat-conta" href="#perfil" aria-current={perfil ? "page" : undefined} onClick={sair}><Avatar nome={usuario.nome || usuario.email} foto={usuario.foto} /><span><b>{usuario.nome || "Meu perfil"}</b><small>{usuario.email}</small></span></a>
+          : contasLigadas && fase !== "carregando" && <a className="lat-item" href="#entrar" onClick={sair}><LogIn size={19} aria-hidden="true" />Entrar ou criar conta</a>}
       <button className="lat-item tema" onClick={() => acoes.tema(escuro ? "claro" : "escuro")}>{escuro ? <Sun size={19} aria-hidden="true" /> : <Moon size={19} aria-hidden="true" />}{escuro ? "Tema claro" : "Tema escuro"}</button>
+      </div>
     </aside>
   );
 }

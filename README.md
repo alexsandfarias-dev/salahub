@@ -1,6 +1,6 @@
 # SalaHub
 
-Aulas web em etapas, com simulações e atividades. Feito com React, Vite, TypeScript e Tailwind.
+Aulas web em etapas, com simulações e atividades. Feito com React, Vite, TypeScript e Tailwind. As contas e o progresso ficam no Firebase, sem servidor próprio.
 
 ## Usar no computador
 
@@ -16,7 +16,7 @@ Abra o endereço que aparecer no terminal, em geral http://localhost:5173/salahu
 | Comando | O que faz |
 |---|---|
 | `npm run dev` | Abre o site em modo de desenvolvimento |
-| `npm test` | Testa a lógica dos simuladores |
+| `npm test` | Testa a lógica do progresso, da busca e dos simuladores |
 | `npm run build` | Confere os tipos e gera o site em `dist/` |
 
 ## Estrutura
@@ -26,15 +26,29 @@ Abra o endereço que aparecer no terminal, em geral http://localhost:5173/salahu
 | `src/dados/` | Cronograma e textos da disciplina, conforme o plano de ensino |
 | `src/aulas/` | Aulas com simulações próprias (`so01.tsx`, `so02.tsx`) e a aula padrão (`padrao.tsx`) |
 | `src/simuladores/` | Simuladores e a lógica deles, com testes |
-| `src/telas/` | Menu lateral, lista de aulas, tela da aula e cronômetro |
+| `src/telas/` | Menu lateral, lista de aulas, tela da aula, login, perfil e privacidade |
+| `src/conta/` | Login e banco de dados. A configuração do Firebase fica em `config.ts` |
+| `firestore.rules` | Regras do banco: cada pessoa só acessa a própria ficha |
 | `src/componentes/` | Peças usadas por várias aulas |
-| `src/estado.ts` | Progresso, favoritas, anotações e tema, salvos só no navegador |
-| `src/estilos/` | Cores (`index.css`), telas (`telas.css`) e conteúdo das aulas (`aulas.css`) |
+| `src/estado.ts` | Progresso, favoritas e anotações, salvos na conta ou, sem login, no navegador |
+| `src/estilos/` | Cores (`index.css`), telas (`telas.css` e `conta.css`) e conteúdo das aulas (`aulas.css`) |
 
 ## Criar uma aula com simulações
 
 1. Crie `src/aulas/soNN.tsx` no formato de `so02.tsx`.
 2. Registre a aula em `src/aulas/index.tsx`.
+
+## Ligar o Firebase
+
+Enquanto `src/conta/config.ts` estiver vazio, o site funciona sem login. Para ligar as contas:
+
+1. Em https://console.firebase.google.com, crie um projeto.
+2. Em Authentication, Método de login, ative **E-mail/senha** e **Google**.
+3. Em Authentication, Configurações, Domínios autorizados, inclua `alexsandfarias-dev.github.io`.
+4. Em Firestore Database, crie o banco em **modo de produção**. Na aba Regras, cole o conteúdo de `firestore.rules` e publique.
+5. Em Configurações do projeto, Seus aplicativos, registre um app da Web e copie `apiKey`, `authDomain`, `projectId` e `appId` para `src/conta/config.ts`.
+
+Esses quatro valores não são senhas e podem ficar no repositório. A chave de conta de serviço (arquivo `.json`) é secreta e nunca deve entrar aqui.
 
 ## Publicar
 

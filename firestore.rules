@@ -1,0 +1,28 @@
+rules_version = '2';
+
+// Cada pessoa lê e grava só a própria ficha. Todo o resto é negado.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /usuarios/{uid} {
+      function dono() { return request.auth != null && request.auth.uid == uid; }
+      function valido(d) {
+        return d.keys().hasOnly(['curso', 'so', 'atualizadoEm'])
+          && d.atualizadoEm == request.time
+          && (!('curso' in d) || (d.curso is string && d.curso.size() <= 80))
+          && (!('so' in d) || progresso(d.so));
+      }
+      function progresso(p) {
+        return p is map
+          && p.keys().hasOnly(['vistas', 'ultima', 'recente', 'favoritas', 'notas'])
+          && (!('vistas' in p) || (p.vistas is map && p.vistas.size() <= 40))
+          && (!('ultima' in p) || (p.ultima is map && p.ultima.size() <= 40))
+          && (!('recente' in p) || p.recente is int)
+          && (!('favoritas' in p) || (p.favoritas is map && p.favoritas.size() <= 40))
+          && (!('notas' in p) || (p.notas is map && p.notas.size() <= 40));
+      }
+      allow get, delete: if dono();
+      allow create, update: if dono() && valido(request.resource.data);
+      allow list: if false;
+    }
+  }
+}

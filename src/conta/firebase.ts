@@ -1,0 +1,57 @@
+import { initializeApp } from "firebase/app";
+import {
+  browserLocalPersistence, browserSessionPersistence, connectAuthEmulator, createUserWithEmailAndPassword, deleteUser, EmailAuthProvider, getAuth, GoogleAuthProvider,
+  onAuthStateChanged, reauthenticateWithCredential, reauthenticateWithPopup, sendPasswordResetEmail, setPersistence, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile, type User,
+} from "firebase/auth";
+import { arrayUnion, connectFirestoreEmulator, deleteDoc, doc, getFirestore, onSnapshot, serverTimestamp, setDoc } from "firebase/firestore";
+import { soltarConta } from "../estado";
+import { firebaseConfig } from "./config";
+import type { Dados, Gravacao, Servico, Usuario } from "./tipos";
+
+const usuario = (u: User): Usuario => ({ uid: u.uid, nome: u.displayName ?? "", email: u.email ?? "", foto: u.photoURL, temSenha: u.providerData.some((p) => p.providerId === "password") });
+
+/** O que vai para o banco. As etapas vistas são somadas às que já estão lá. */
+export const paraBanco = (g: Gravacao) => {
+  const { vistas, ...resto } = g.so ?? {};
+  return {
+    ...(g.curso === undefined ? {} : { curso: g.curso }),
+    ...(g.so ? { so: { ...resto, ...(vistas ? { vistas: Object.fromEntries(Object.entries(vistas).filter(([, k]) => k.length).map(([a, k]) => [a, arrayUnion(...k)])) } : {}) } } : {}),
+    atualizadoEm: serverTimestamp(),
+  };
+};
+
+export function criar(): Servico {
+  const emulador = import.meta.env.VITE_EMULADOR;
+  const app = initializeApp(emulador ? { apiKey: "teste", projectId: "demo-salahub", authDomain: "localhost" } : firebaseConfig);
+  const auth = getAuth(app), banco = getFirestore(app), ficha = (uid: string) => doc(banco, "usuarios", uid);
+  auth.languageCode = "pt-BR";
+  if (emulador) { connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true }); connectFirestoreEmulator(banco, "127.0.0.1", 8080); }
+  const google = () => { const g = new GoogleAuthProvider(); g.setCustomParameters({ prompt: "select_account" }); return g; };
+  const manterSessao = (sim: boolean) => setPersistence(auth, sim ? browserLocalPersistence : browserSessionPersistence);
+  return {
+    observar: (f) => onAuthStateChanged(auth, (u) => f(u && usuario(u))),
+    // A janela do Google precisa abrir logo após o clique, por isso a sessão é ajustada sem esperar.
+    async entrarGoogle(manter) { void manterSessao(manter); await signInWithPopup(auth, google()); },
+    async entrar(email, senha, manter) { await manterSessao(manter); await signInWithEmailAndPassword(auth, email, senha); },
+    async cadastrar(nome, email, senha) { await manterSessao(true); const c = await createUserWithEmailAndPassword(auth, email, senha); await updateProfile(c.user, { displayName: nome }); },
+    recuperar: (email) => sendPasswordResetEmail(auth, email),
+    sair: () => signOut(auth),
+    async renomear(nome) { if (auth.currentUser) await updateProfile(auth.currentUser, { displayName: nome }); },
+    async excluir(senha) {
+      const u = auth.currentUser;
+      if (!u?.email) return;
+      if (usuario(u).temSenha) await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, senha));
+      else await reauthenticateWithPopup(u, google());
+      soltarConta();
+      await deleteDoc(ficha(u.uid));
+      await deleteUser(u);
+    },
+    // Sem internet, o Firestore avisa com uma ficha vazia. Só vale depois da primeira resposta do servidor,
+    // para uma anotação em branco nunca ficar por cima da que está na conta.
+    ouvir(uid, f, falhou) {
+      let doServidor = false;
+      return onSnapshot(ficha(uid), { includeMetadataChanges: true }, (s) => { doServidor ||= !s.metadata.fromCache; if (doServidor) f((s.data() ?? {}) as Dados); }, falhou);
+    },
+    gravar: (uid, g) => setDoc(ficha(uid), paraBanco(g), { merge: true }),
+  };
+}

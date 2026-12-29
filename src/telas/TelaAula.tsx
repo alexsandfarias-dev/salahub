@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, Check, ChevronUp, FlaskConical, Maximize, Menu, Minimize, NotebookPen, PencilLine, Star, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useSessao } from "../conta";
 import { acoes, progresso, useEstado } from "../estado";
 import type { Aula, Etapa } from "../tipos";
 import { Cronometro } from "./Cronometro";
@@ -8,13 +9,13 @@ interface Props { aula: Aula; proxima?: Aula; etapas: Etapa[]; etapa: number; me
 const icone = (t: string) => (t.startsWith("Simulador") ? <FlaskConical size={17} aria-label="Simulador" /> : /^(Atividade|Verifique|Questões|Exercícios)/.test(t) ? <PencilLine size={17} aria-label="Atividade" /> : null);
 
 export function TelaAula({ aula, proxima, etapas, etapa, menu }: Props) {
-  const e = useEstado();
+  const e = useEstado(), { usuario } = useSessao();
   const total = etapas.length, k = Math.min(total - 1, Math.max(0, etapa)), ultima = k === total - 1;
   const url = (i: number) => `#so-${aula.n}-${i + 1}`;
   const antes = k ? url(k - 1) : undefined, depois = ultima ? (proxima ? `#so-${proxima.n}` : "#aulas") : url(k + 1);
   const [foco, setFoco] = useState(false), [indice, setIndice] = useState(false), [notas, setNotas] = useState(false);
   const pe = useRef<HTMLDivElement>(null), lista = useRef<HTMLDivElement>(null);
-  const fav = e.favoritas.includes(aula.n), vistas = e.vistas[aula.n] ?? [], feita = progresso(e, aula.n, total) === 100;
+  const fav = !!e.favoritas[aula.n], vistas = e.vistas[aula.n] ?? [], feita = progresso(e, aula.n, total) === 100;
 
   useEffect(() => { document.title = `Aula ${aula.n}: ${etapas[k].t} | SalaHub`; acoes.visitar(aula.n, k); setIndice(false); }, [aula, etapas, k]);
 
@@ -67,8 +68,8 @@ export function TelaAula({ aula, proxima, etapas, etapa, menu }: Props) {
         {notas && (
           <aside className="notas" aria-label="Anotações">
             <div><h2>Anotações</h2><button className="ic" aria-label="Fechar as anotações" onClick={() => setNotas(false)}><X size={20} /></button></div>
-            <textarea id="nota" aria-label={`Anotações da Aula ${aula.n}`} autoFocus placeholder="Escreva aqui. É salvo sozinho." value={e.notas[aula.n] ?? ""} onChange={(x) => acoes.anotar(aula.n, x.target.value)} />
-            <p>Ficam só neste navegador.</p>
+            <textarea id="nota" aria-label={`Anotações da Aula ${aula.n}`} autoFocus maxLength={10000} disabled={!e.carregado} placeholder={e.carregado ? "Escreva aqui. É salvo sozinho." : "Carregando suas anotações"} value={e.notas[aula.n] ?? ""} onChange={(x) => acoes.anotar(aula.n, x.target.value)} />
+            <p role="status">{!usuario ? "Ficam só neste navegador." : !e.carregado ? "Aguardando a conexão com a sua conta." : e.salvamento === "salvo" ? "Salvo na sua conta." : e.salvamento === "salvando" ? "Salvando" : "Ainda não foi salvo. Verifique a internet e não feche esta página."}</p>
           </aside>
         )}
       </div>
