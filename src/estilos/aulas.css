@@ -5,7 +5,7 @@ a{color:var(--acc)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 /* Aula em etapas */
 button{font:inherit;color:inherit;cursor:pointer}
-.alt button{min-height:48px;padding:8px 18px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-weight:var(--medio);flex:none}
+.alt button{min-height:48px;padding:8px 18px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-weight:var(--medio);flex:none;max-width:100%;text-align:left}
 .bt:disabled{opacity:.55;cursor:default}
 @keyframes entra{from{opacity:0;transform:translateX(26px)}
 }

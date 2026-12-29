@@ -140,7 +140,7 @@ export const so: Disciplina = {
     "Compare compilador e interpretador em desempenho e facilidade de teste.",
     "Por que o SO usa drivers em vez de conhecer todos os dispositivos?"
    ],
-   "leitura": "MAZIERO, Sistemas Operacionais: Conceitos e Mecanismos (2019), seções 2.2 e 14.4 e cap. 19."
+   "leitura": "TANENBAUM e BOS, Sistemas operacionais modernos (2016), seções 1.3.1, 1.3.4, 1.3.5, 1.8.3 e 5.1; SILBERSCHATZ, GALVIN e GAGNE, Fundamentos de sistemas operacionais (2015), seções 1.2.3, 2.5, 2.8.1, 8.1 e 13.2."
   },
   {
    "n": 4,

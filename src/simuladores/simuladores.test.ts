@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { acessar, tempoMedio } from "./logica-cache";
 import { resumir, simular, type Programa } from "./logica-multiprogramacao";
+import { ciclosCom, ciclosSem, agendar } from "./logica-pipeline";
+import { DEFEITOS, segundos, tempoCompilado, tempoInterpretado } from "./logica-codigo";
+import { lerBloco, usoUtil } from "./logica-es";
 
 const P: Programa[] = [{ nome: "Planilha", trechos: [["cpu", 2], ["es", 4], ["cpu", 2]] }, { nome: "Navegador", trechos: [["cpu", 3], ["es", 3], ["cpu", 2]] }];
 
@@ -28,5 +31,41 @@ describe("cache", () => {
   it("calcula o tempo médio", () => {
     expect(tempoMedio(80, 4, 104)).toBe(24);
     expect(tempoMedio(95, 2, 102)).toBe(7);
+  });
+});
+
+describe("entrada e saída", () => {
+  it("libera a CPU cada vez mais", () => {
+    expect((["espera", "interrupcao", "dma"] as const).map((m) => usoUtil(lerBloco(m)))).toEqual([0, 71, 89]);
+  });
+  it("no DMA, a CPU só trabalha para a E/S no começo e no fim", () => {
+    const t = lerBloco("dma");
+    expect(t.flatMap((x, i) => (x.cpu === "util" ? [] : [i]))).toEqual([0, t.length - 1]);
+  });
+});
+
+describe("pipeline", () => {
+  it("segue as fórmulas", () => {
+    for (const k of [3, 5] as const) for (const n of [2, 5, 10]) {
+      expect(agendar(n, k, "sem").total).toBe(ciclosSem(n, k));
+      expect(agendar(n, k, "com").total).toBe(ciclosCom(n, k));
+    }
+    expect([ciclosSem(10, 5), ciclosCom(10, 5)]).toEqual([50, 14]);
+  });
+  it("perde ciclos quando há desvio", () => {
+    expect(agendar(5, 3, "desvio")).toEqual({ inicio: [0, 1, 4, 5, 6], perda: 2, total: 9 });
+    expect(agendar(5, 5, "desvio").total).toBe(12);
+  });
+});
+
+describe("caminho do código", () => {
+  it("cada defeito aparece em uma fase", () => expect(DEFEITOS.map((d) => d.para)).toEqual([-1, 1, 2, 3, 4]));
+  it("compilar compensa a partir da terceira execução", () => {
+    expect(tempoCompilado(2)).toBeGreaterThan(tempoInterpretado(2));
+    expect(tempoCompilado(3)).toBeLessThan(tempoInterpretado(3));
+  });
+  it("calcula o tempo de cópia", () => {
+    expect(segundos(10, 5)).toBe(16);
+    expect(segundos(10, 0.48)).toBeCloseTo(166.7, 1);
   });
 });
