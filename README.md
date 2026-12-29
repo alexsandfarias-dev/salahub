@@ -36,7 +36,7 @@ Abra o endereço que aparecer no terminal, em geral http://localhost:5173/salahu
 
 ## Criar uma aula com simulações
 
-1. Crie `src/aulas/soNN.tsx` no formato de `so02.tsx`. Use `emPartes(aula, atividades, depois)`: cerca de 1h30 de aula e 1h15 de atividades em sala.
+1. Crie `src/aulas/soNN.tsx` no formato de `so02.tsx`. Use `emPartes(aula, atividades, depois)`: cerca de 1h30 de aula e 1h30 de atividades em sala.
 2. Registre a aula em `src/aulas/index.tsx`.
 
 ## Ligar o Firebase

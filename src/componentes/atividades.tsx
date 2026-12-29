@@ -13,7 +13,7 @@ const COR = { Individual: "k1", "Em dupla": "k2", "Em equipe": "k3", "Turma toda
 export const Roteiro = ({ tarefas }: { tarefas: Tarefa[] }) => (
   <>
     <h2>Agora é com vocês</h2>
-    <p className="lead">A parte de aula terminou. Depois do intervalo, vocês usam o que viram, nesta ordem.</p>
+    <p className="lead">A explicação terminou. Agora vocês usam o que viram, nesta ordem.</p>
     <ol className="roteiro">{tarefas.map((t) => <li key={t.nome}><b className="min">{t.min}<small>min</small></b><div><strong>{t.nome}</strong><p>{t.texto}</p></div><span className={`modo ${COR[t.modo]}`}>{t.modo}</span></li>)}</ol>
   </>
 );

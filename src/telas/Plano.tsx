@@ -8,7 +8,7 @@ import { ehAula } from "../tipos";
 
 const Cronograma = () => (
   <>
-    <p>São 18 segundas-feiras de 3 horas, com 16 aulas e duas provas, e mais 4 encontros on-line aos sábados. Total: 66 horas.</p>
+    <p>São 18 segundas-feiras de 3 horas, com 16 aulas e duas provas, e mais 4 aulas on-line aos sábados. Total: 66 horas.</p>
     <table className="tab crono"><thead><tr><th scope="col">Data</th><th scope="col">Aula</th><th scope="col">Objetos de conhecimento</th></tr></thead><tbody>
       {so.aulas.map((x, i) => {
         const nova = ehAula(x) && x.bloco !== so.aulas.slice(0, i).filter(ehAula).at(-1)?.bloco;
@@ -21,8 +21,8 @@ const Cronograma = () => (
           </Fragment>
         );
       })}
-      <tr className="unidade"><th colSpan={3} scope="rowgroup">Encontros on-line, aos sábados</th></tr>
-      <tr><td>A confirmar</td><td>Quatro encontros de 3 horas</td><td><small>O professor avisa as datas e o endereço da sala.</small></td></tr>
+      <tr className="unidade"><th colSpan={3} scope="rowgroup">Aulas on-line, aos sábados</th></tr>
+      <tr><td>A confirmar</td><td>Quatro aulas de 3 horas</td><td><small>O professor avisa as datas e o endereço da sala.</small></td></tr>
     </tbody></table>
     <h3>Outras datas do calendário</h3>
     <Lista itens={["Semana da N1: 1 a 7 de abril. Segunda chamada: 13 a 16 de abril.", "Avaliações parciais da N2: 12 de abril a 22 de maio.", "Semana da N2: 9 a 16 de junho. Segunda chamada: até 21 de junho.", "Exame final: 25 a 28 de junho."]} />
@@ -49,12 +49,11 @@ const Ementa = () => (
 
 const Metodologia = () => (
   <>
-    <h2>Como é cada encontro</h2>
-    <p>As 3 horas têm duas partes, com um intervalo no meio.</p>
+    <h2>Aula presencial</h2>
+    <p>São 3 horas seguidas, uma vez por semana, em duas partes. Horário: a confirmar.</p>
     <table className="tab"><thead><tr><th scope="col">Parte</th><th scope="col">Tempo</th><th scope="col">O que acontece</th></tr></thead><tbody>
-      <tr><th scope="row">Aula</th><td>cerca de 1h30</td><td>Explicação com conversa, demonstrações e simuladores.</td></tr>
-      <tr><th scope="row">Intervalo</th><td>15 min</td><td />
-      </tr><tr><th scope="row">Atividades em sala</th><td>cerca de 1h15</td><td>Trabalho individual, em dupla e em equipe, com o professor por perto.</td></tr>
+      <tr><th scope="row">Aula expositiva</th><td>cerca de 1h30</td><td>Explicação com conversa, demonstrações e simuladores.</td></tr>
+      <tr><th scope="row">Atividades em sala</th><td>cerca de 1h30</td><td>Trabalho individual, em dupla e em equipe, com o professor por perto.</td></tr>
     </tbody></table>
     <h2>Metodologia de ensino</h2>
     <p>O plano da disciplina prevê aulas expositivas dialogadas e aprendizagem baseada em times (TBL). Também podem ser usados estudo de caso, problemas e estudo antes da aula.</p>
