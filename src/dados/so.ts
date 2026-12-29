@@ -7,7 +7,7 @@ export const so: Disciplina = {
  "dia": "segundas-feiras",
  "ano": 2027,
  "referencias": [
-  "SILBERSCHATZ, A.; GALVIN, P. B.; GAGNE, G. Fundamentos de sistemas operacionais. 8. ed. Rio de Janeiro: LTC, 2014.",
+  "SILBERSCHATZ, A.; GALVIN, P. B.; GAGNE, G. Fundamentos de sistemas operacionais. 9. ed. Rio de Janeiro: LTC, 2015.",
   "OLIVEIRA, R. S. de. Sistemas operacionais. 4. ed. Porto Alegre: Bookman, 2010.",
   "MACHADO, F. B.; MAIA, L. P. Arquitetura de sistemas operacionais. 4. ed. Rio de Janeiro: LTC.",
   "MAZIERO, C. A. Sistemas operacionais: conceitos e mecanismos. Curitiba: DINF/UFPR, 2019."

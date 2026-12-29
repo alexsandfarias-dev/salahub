@@ -86,7 +86,7 @@ const Bibliografia = () => (
     <h2>Livros que guiam as aulas</h2>
     <Lista itens={["SILBERSCHATZ, A.; GALVIN, P. B.; GAGNE, G. Fundamentos de sistemas operacionais. 9. ed. Rio de Janeiro: LTC, 2015.", "TANENBAUM, A. S.; BOS, H. Sistemas operacionais modernos. 4. ed. São Paulo: Pearson, 2016."]} />
     <h2>Bibliografia básica do plano</h2>
-    <Lista itens={["SILBERSCHATZ, A.; GALVIN, P. B.; GAGNE, G. Fundamentos de sistemas operacionais. 8. ed. Rio de Janeiro: LTC, 2014. Minha Biblioteca.", "OLIVEIRA, R. S. de. Sistemas operacionais. 4. ed. Porto Alegre: Bookman, 2010.", "MACHADO, F. B. Arquitetura de sistemas operacionais. 4. ed. Rio de Janeiro: LTC. Minha Biblioteca."]} />
+    <Lista itens={["SILBERSCHATZ, A.; GALVIN, P. B.; GAGNE, G. Fundamentos de sistemas operacionais. 9. ed. Rio de Janeiro: LTC, 2015.", "OLIVEIRA, R. S. de. Sistemas operacionais. 4. ed. Porto Alegre: Bookman, 2010.", "MACHADO, F. B. Arquitetura de sistemas operacionais. 4. ed. Rio de Janeiro: LTC. Minha Biblioteca."]} />
     <h2>Bibliografia complementar</h2>
     <Lista itens={["CÓRDOVA JR., R. S.; LEDUR, C. L.; MORAIS, I. S. de. Sistemas operacionais. Porto Alegre: SAGAH, 2018.", "FARIA, H. M. de. Bacula: community e enterprise. 4. ed. Rio de Janeiro: Brasport, 2020.", "STALLINGS, W. Arquitetura e organização de computadores. 10. ed. São Paulo: Pearson, 2017.", "TANENBAUM, A. S. Sistemas operacionais: projeto e implementação. 3. ed. Porto Alegre: Bookman, 2008.", "TANENBAUM, A. S.; AUSTIN, T. Organização estruturada de computadores. São Paulo: Pearson Prentice Hall, 2013."]} />
   </>
