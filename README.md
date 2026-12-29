@@ -32,6 +32,7 @@ Abra o endereço que aparecer no terminal, em geral http://localhost:5173/salahu
 | `src/componentes/` | Peças usadas por várias aulas |
 | `src/estado.ts` | Progresso, favoritas e anotações, salvos na conta ou, sem login, no navegador |
 | `src/estilos/` | Cores (`index.css`), telas (`telas.css` e `conta.css`) e conteúdo das aulas (`aulas.css`) |
+| `DESIGN.md` | Cores, pesos de fonte e regras de uso |
 
 ## Criar uma aula com simulações
 

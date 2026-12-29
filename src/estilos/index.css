@@ -17,27 +17,42 @@
   --color-gold: var(--gold);
 }
 
-/* light-dark(claro, escuro) */
+/* Design system. Regras de uso em DESIGN.md. light-dark(claro, escuro) */
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#fffefc,#1a1918);
-  --pag:light-dark(#f5f2ec,#100f0e);
-  --erro:light-dark(#a3271f,#ff9d92);
-  --lat:light-dark(#fcfaf6,#141312);
-  --ink:light-dark(#221f1b,#ece8e2);
-  --mut:light-dark(#625b52,#b2aaa0);
-  --soft:light-dark(#f3efe8,#262422);
-  --hov:light-dark(#f1ece3,#24221f);
-  --sel:light-dark(#dcecea,#17383a);
-  --line:light-dark(#e5dfd5,#383430);
-  --bor:light-dark(#bfb6a9,#5c554d);
-  --acc:light-dark(#0b625d,#6fd3c9);
-  --btn:#0b6761;
-  --btn2:#084f4b;
-  --deep:#0b4f4c;
-  --gold:#f0b43c;
-  --som2:0 10px 26px light-dark(#4a3f2f14,#0000);
-  --som:0 12px 32px light-dark(#4a3f2f24,#000a);
+  /* Superfícies: quanto mais perto de quem lê, mais clara */
+  --pag:light-dark(#f3f5fa,#10141d);
+  --lat:light-dark(#fbfcfe,#151a25);
+  --bg:light-dark(#fff,#1a202d);
+  --soft:light-dark(#eef1f8,#252d3d);
+  --hov:light-dark(#e9edf6,#222938);
+  --sel:light-dark(#e3eafe,#26345c);
+  /* Texto e linhas */
+  --ink:light-dark(#161b2a,#e8ecf5);
+  --mut:light-dark(#555f75,#a6b0c4);
+  --line:light-dark(#dde2ec,#2e374a);
+  --bor:light-dark(#808aa1,#68748d);
+  /* Marca */
+  --acc:light-dark(#2848c9,#a3b8ff);
+  --btn:light-dark(#2f55e6,#4468f2);
+  --btn2:light-dark(#2443bd,#3558dd);
+  --deep:light-dark(#2140ab,#2a47a8);
+  /* Amarelo: só para o que está ativo agora, o foco do teclado e as favoritas */
+  --gold:#ffc53d;
+  /* Situação */
+  --ok:#12784a;
+  --bad:#b3321f;
+  --erro:light-dark(#b3261e,#ff9d92);
+  /* Categorias dos diagramas, todas com texto branco */
+  --cat1:light-dark(#2f55e6,#4468f2);
+  --cat2:#ad5309;
+  --cat3:#a13a86;
+  --cat4:light-dark(#26304a,#46536f);
+  /* Pesos: texto 400, controles 500, títulos e números 600 */
+  --medio:500;
+  --forte:600;
+  --som2:0 8px 24px light-dark(#1e3a9e1f,#0004);
+  --som:0 12px 32px light-dark(#161b2a26,#000a);
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
