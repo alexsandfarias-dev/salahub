@@ -47,7 +47,7 @@ export function App() {
   if (h === "privacidade") return <Privacidade />;
   return (
     <div className={`app ${recolhida ? "recolhida" : ""} ${gaveta ? "gaveta" : ""}`}>
-      <Lateral aulas={aulas} atual={aula?.n} perfil={perfil} plano={h === "plano"} aberta={gaveta} fechar={() => setGaveta(false)} />
+      <Lateral aulas={aulas} atual={aula?.n} oc={aula && etapasDa(aula)[m![2] ? Number(m![2]) - 1 : 0]?.oc} perfil={perfil} plano={h === "plano"} aberta={gaveta} fechar={() => setGaveta(false)} />
       {gaveta && <button className="fundo" aria-label="Fechar o menu" onClick={() => setGaveta(false)} />}
       <div className="area">
         {aula

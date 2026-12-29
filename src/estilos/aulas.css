@@ -9,6 +9,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bt:disabled{opacity:.55;cursor:default}
 @keyframes entra{from{opacity:0;transform:translateX(26px)}
 }
+.ident{border-left:4px solid var(--acc);padding:2px 0 2px 16px;margin-bottom:22px;font-size:.82em;line-height:1.45}
+.ident p:first-child{color:var(--acc);font-weight:var(--forte)}
+.ident b{font-weight:var(--forte)}
 .etapa h2{font-size:clamp(27px,3.3vw,44px);letter-spacing:-.015em;margin-bottom:14px}
 .etapa h3{font-size:1.18em;margin:20px 0 6px}
 .etapa .lead{color:var(--mut);max-width:62ch;margin-bottom:20px}

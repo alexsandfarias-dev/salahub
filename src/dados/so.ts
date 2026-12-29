@@ -17,8 +17,8 @@ export const so: Disciplina = {
   {
    "n": 1,
    "data": "15/02",
-   "bloco": "Unidade I: Introdução e conceitos de hardware",
-   "titulo": "O que é um sistema operacional",
+   "bloco": "Unidade I: Introdução aos Sistemas Operacionais e Conceitos de Hardware",
+   "titulo": "OC 341",
    "oc": [
     {
      "num": 341,
@@ -53,12 +53,12 @@ export const so: Disciplina = {
   {
    "n": 2,
    "data": "22/02",
-   "bloco": "Unidade I: Introdução e conceitos de hardware",
-   "titulo": "Tipos de SO e a base de hardware",
+   "bloco": "Unidade I: Introdução aos Sistemas Operacionais e Conceitos de Hardware",
+   "titulo": "OC 342 e 343",
    "oc": [
     {
      "num": 342,
-     "titulo": "Tipos de Sistemas Operacionais: Monoprogramáveis, Multiprogramáveis e com Múltiplos Processadores",
+     "titulo": "Tipos de Sistemas Operacionais Monoprogramáveis, Multiprogramáveis e com Múltiplos Processadores",
      "texto": "Um sistema monoprogramável dedica a máquina a um único programa. O multiprogramável mantém vários na memória e troca de programa quando um deles espera. Com múltiplos processadores, há execução simultânea de verdade: nos fortemente acoplados, os processadores compartilham a memória; nos fracamente acoplados, cada máquina tem a sua e a comunicação é pela rede.",
      "topicos": [
       "Monoprogramáveis e multiprogramáveis",
@@ -99,8 +99,8 @@ export const so: Disciplina = {
   {
    "n": 3,
    "data": "01/03",
-   "bloco": "Unidade I: Introdução e conceitos de hardware",
-   "titulo": "Dispositivos, barramento e o caminho do código",
+   "bloco": "Unidade I: Introdução aos Sistemas Operacionais e Conceitos de Hardware",
+   "titulo": "OC 344 e 345",
    "oc": [
     {
      "num": 344,
@@ -145,8 +145,8 @@ export const so: Disciplina = {
   {
    "n": 4,
    "data": "08/03",
-   "bloco": "Unidade II: Concorrência e estrutura do SO",
-   "titulo": "Concorrência, interrupções e E/S",
+   "bloco": "Unidade II: Concorrência e Estrutura dos Sistemas Operacionais",
+   "titulo": "OC 346 e 347",
    "oc": [
     {
      "num": 346,
@@ -191,8 +191,8 @@ export const so: Disciplina = {
   {
    "n": 5,
    "data": "15/03",
-   "bloco": "Unidade II: Concorrência e estrutura do SO",
-   "titulo": "O núcleo e a conversa com o sistema",
+   "bloco": "Unidade II: Concorrência e Estrutura dos Sistemas Operacionais",
+   "titulo": "OC 348 e 349",
    "oc": [
     {
      "num": 348,
@@ -238,8 +238,8 @@ export const so: Disciplina = {
   {
    "n": 6,
    "data": "22/03",
-   "bloco": "Unidade II: Concorrência e estrutura do SO",
-   "titulo": "Arquitetura do núcleo e estrutura do processo",
+   "bloco": "Unidade II: Concorrência e Estrutura dos Sistemas Operacionais",
+   "titulo": "OC 350 e 351",
    "oc": [
     {
      "num": 350,
@@ -285,12 +285,12 @@ export const so: Disciplina = {
   {
    "n": 7,
    "data": "29/03",
-   "bloco": "Unidade III: Processos e threads",
-   "titulo": "Vida de um processo",
+   "bloco": "Unidade III: Processos e Threads",
+   "titulo": "OC 352 e 353",
    "oc": [
     {
      "num": 352,
-     "titulo": "Processos: Estados, Mudanças de Estado, Criação e Eliminação, CPU-bound e I/O-bound",
+     "titulo": "Processos: Estados, Mudanças de Estado, Criação e Eliminação, CPU-bound e I/O-Bound",
      "texto": "Um processo em execução está usando a CPU. Pronto, ele só espera a sua vez. Em espera, aguarda um evento, como o fim de uma leitura, e depois volta para pronto. Na criação, o SO monta o bloco de controle e reserva recursos; na eliminação, libera tudo. O processo CPU-bound passa a maior parte do tempo calculando; o I/O-bound passa a maior parte esperando entrada e saída.",
      "topicos": [
       "Estados: criação, pronto, execução, espera e término",
@@ -337,8 +337,8 @@ export const so: Disciplina = {
   {
    "n": 8,
    "data": "12/04",
-   "bloco": "Unidade III: Processos e threads",
-   "titulo": "Subprocessos, sinais e threads",
+   "bloco": "Unidade III: Processos e Threads",
+   "titulo": "OC 354 e 355",
    "oc": [
     {
      "num": 354,
@@ -353,7 +353,7 @@ export const so: Disciplina = {
     },
     {
      "num": 355,
-     "titulo": "Thread: Mono e Multi, Programação Multithread, Modo Usuário, Kernel, Híbrido, Scheduler Activations",
+     "titulo": "Thread: Mono e Multi, Programação Multithread, Modo usuário, Kernel, Híbrido, Scheduler Activations",
      "texto": "Thread é um fluxo de execução dentro do processo. No ambiente monothread há um só; no multithread, vários compartilham código, dados e arquivos, cada um com sua pilha e seus registradores. Threads em modo usuário são criadas por uma biblioteca, sem o núcleo saber: são leves, mas uma chamada bloqueante pode parar todas. Em modo kernel, o SO escalona cada uma. O modo híbrido combina os dois, e scheduler activations faz o núcleo avisar a biblioteca quando algo muda.",
      "topicos": [
       "Ambiente monothread e multithread",
@@ -384,8 +384,8 @@ export const so: Disciplina = {
   {
    "n": 9,
    "data": "19/04",
-   "bloco": "Unidade IV: Sincronização e gerência do processador",
-   "titulo": "Aplicações concorrentes e exclusão mútua",
+   "bloco": "Unidade IV: Sincronização, Comunicação entre Processos e Gerência do Processador",
+   "titulo": "OC 356 e 357",
    "oc": [
     {
      "num": 356,
@@ -431,8 +431,8 @@ export const so: Disciplina = {
   {
    "n": 10,
    "data": "26/04",
-   "bloco": "Unidade IV: Sincronização e gerência do processador",
-   "titulo": "Semáforos, deadlock e início do escalonamento",
+   "bloco": "Unidade IV: Sincronização, Comunicação entre Processos e Gerência do Processador",
+   "titulo": "OC 358 e 359",
    "oc": [
     {
      "num": 358,
@@ -478,12 +478,12 @@ export const so: Disciplina = {
   {
    "n": 11,
    "data": "03/05",
-   "bloco": "Unidade IV: Sincronização e gerência do processador",
-   "titulo": "Mais escalonamento e início da memória",
+   "bloco": "Unidade IV: Sincronização, Comunicação entre Processos e Gerência do Processador",
+   "titulo": "OC 360 e 361",
    "oc": [
     {
      "num": 360,
-     "titulo": "Escalonamento: Cooperativo, Circular, Prioridades, Múltiplas Filas e com Realimentação; Tempo Compartilhado e Tempo Real",
+     "titulo": "Escalonamento: Cooperativo, Circular, Prioridades, Circular com Prioridades, Múltiplas Filas e com Realimentação. Política de Escalonamento de Tempo Compartilhado e Tempo Real",
      "texto": "No cooperativo, o próprio processo devolve a CPU. No circular, cada um recebe uma fatia de tempo (quantum) e volta ao fim da fila. Por prioridades, executa o mais importante, com risco de alguém nunca ser atendido, o que o envelhecimento (aging) corrige. Com múltiplas filas, cada tipo de processo tem a sua; com realimentação, ele muda de fila conforme se comporta. Sistemas de tempo compartilhado buscam boa resposta; os de tempo real precisam cumprir prazos.",
      "topicos": [
       "Cooperativo e circular: o papel do quantum",
@@ -524,8 +524,8 @@ export const so: Disciplina = {
   {
    "n": 12,
    "data": "10/05",
-   "bloco": "Unidade V: Memória e memória virtual",
-   "titulo": "Partições, swapping e endereço virtual",
+   "bloco": "Unidade V: Gerência de Memória e Memória Virtual",
+   "titulo": "OC 362 e 363",
    "oc": [
     {
      "num": 362,
@@ -571,8 +571,8 @@ export const so: Disciplina = {
   {
    "n": 13,
    "data": "17/05",
-   "bloco": "Unidade V: Memória e memória virtual",
-   "titulo": "Memória virtual: paginação e segmentação",
+   "bloco": "Unidade V: Gerência de Memória e Memória Virtual",
+   "titulo": "OC 364 e 365",
    "oc": [
     {
      "num": 364,
@@ -587,7 +587,7 @@ export const so: Disciplina = {
     },
     {
      "num": 365,
-     "titulo": "Memória Virtual por Segmentação e por Segmentação com Paginação, Swapping em Memória Virtual",
+     "titulo": "Memória Virtual por Paginação: Memória Virtual por Segmentação e com Paginação, Swapping em Memória Virtual",
      "texto": "A segmentação divide o programa em partes com significado, como código, dados e pilha, de tamanhos diferentes. Cada segmento tem base e limite. Facilita proteção e compartilhamento, mas causa fragmentação externa. Na segmentação com paginação, cada segmento é dividido em páginas, o que elimina esse problema. Quando falta memória, o SO faz swapping de processos; se as trocas de página tomam mais tempo que a execução, ocorre o thrashing.",
      "topicos": [
       "Segmento: base, limite e proteção",
@@ -618,8 +618,8 @@ export const so: Disciplina = {
   {
    "n": 14,
    "data": "24/05",
-   "bloco": "Unidade VI: Arquivos e dispositivos",
-   "titulo": "Arquivos, diretórios e espaço livre",
+   "bloco": "Unidade VI: Sistema de Arquivos e Gerência de Dispositivos",
+   "titulo": "OC 366 e 367",
    "oc": [
     {
      "num": 366,
@@ -634,7 +634,7 @@ export const so: Disciplina = {
     },
     {
      "num": 367,
-     "titulo": "Diretórios, Gerência de Espaço Livre em Disco",
+     "titulo": "Diretórios, Gerência de: Espaço Livre em Disco",
      "texto": "O diretório organiza os arquivos, em geral em árvore. O caminho absoluto parte da raiz; o relativo, da pasta atual. Para gravar, o SO precisa saber quais blocos do disco estão livres. Ele pode usar um mapa de bits, com um bit por bloco, uma lista encadeada de blocos livres ou uma tabela com o início e a quantidade de blocos livres seguidos.",
      "topicos": [
       "Estrutura de diretórios em árvore",
@@ -665,12 +665,12 @@ export const so: Disciplina = {
   {
    "n": 15,
    "data": "31/05",
-   "bloco": "Unidade VI: Arquivos e dispositivos",
-   "titulo": "Alocação em disco e proteção de acesso",
+   "bloco": "Unidade VI: Sistema de Arquivos e Gerência de Dispositivos",
+   "titulo": "OC 368 e 369",
    "oc": [
     {
      "num": 368,
-     "titulo": "Gerência de Alocação de Espaço em Disco: Alocação Contígua, Encadeada e Indexada",
+     "titulo": "Gerência de Alocação de Espaço em Disco: Alocação Contígua, Alocação Encadeada e Alocação Indexada",
      "texto": "O disco é dividido em blocos. Na alocação contígua, os blocos do arquivo ficam em sequência: leitura rápida, mas difícil de crescer. Na encadeada, cada bloco aponta para o próximo: cresce fácil, mas o acesso direto é ruim. Na indexada, um bloco de índice lista os demais, ideia usada pelos i-nodes.",
      "topicos": [
       "Blocos e fragmentação",
@@ -711,8 +711,8 @@ export const so: Disciplina = {
   {
    "n": 16,
    "data": "07/06",
-   "bloco": "Unidade VI: Arquivos e dispositivos",
-   "titulo": "Dispositivos, discos e RAID",
+   "bloco": "Unidade VI: Sistema de Arquivos e Gerência de Dispositivos",
+   "titulo": "OC 370 e 371",
    "oc": [
     {
      "num": 370,

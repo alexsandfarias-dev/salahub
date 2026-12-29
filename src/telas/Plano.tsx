@@ -3,6 +3,7 @@ import { Menu } from "lucide-react";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { Botoes, Lista } from "../componentes/pecas";
 import { so } from "../dados/so";
+import { porUnidade, unidadeDo } from "../dados/unidades";
 import { ehAula } from "../tipos";
 
 const Cronograma = () => (
@@ -15,7 +16,7 @@ const Cronograma = () => (
           <Fragment key={x.data}>
             {nova && <tr className="unidade"><th colSpan={3} scope="rowgroup">{x.bloco}</th></tr>}
             {ehAula(x)
-              ? <tr><td>{x.data}</td><td><a href={`#so-${x.n}`}>Aula {x.n}: {x.titulo}</a></td><td>{x.oc.map((o) => <small key={o.num}><b>{o.num}</b> {o.titulo}</small>)}</td></tr>
+              ? <tr><td>{x.data}</td><td><a href={`#so-${x.n}`}>Aula {x.n}</a></td><td>{x.oc.map((o) => <small key={o.num}><b>OC {o.num}:</b> {o.titulo}{unidadeDo(o.num) !== x.bloco && ` (${unidadeDo(o.num).split(":")[0]})`}</small>)}</td></tr>
               : <tr className="aval"><td>{x.data}</td><th scope="row">{x.titulo}</th><td><small>{x.titulo.endsWith("N1") ? "Unidades I e II" : "Unidades V e VI"}</small></td></tr>}
           </Fragment>
         );
@@ -40,7 +41,7 @@ const Ementa = () => (
     <h2>Habilidades e competências</h2>
     <Lista itens={["Analisar, projetar, desenvolver, testar, implantar e manter sistemas de informação.", "Avaliar, selecionar e usar metodologias, tecnologias e ferramentas da Engenharia de Software, linguagens de programação e bancos de dados.", "Coordenar equipes de produção de software.", "Vistoriar, periciar, avaliar e emitir laudo e parecer técnico na área de formação."]} />
     <h2>Unidades</h2>
-    {[...new Set(so.aulas.filter(ehAula).map((a) => a.bloco))].map((b) => <Fragment key={b}><h3>{b}</h3><Lista itens={so.aulas.filter(ehAula).filter((a) => a.bloco === b).flatMap((a) => a.oc).map((o) => <><b>OC {o.num}:</b> {o.titulo}</>)} /></Fragment>)}
+    {porUnidade(so.aulas.filter(ehAula)).map((u) => <Fragment key={u.nome}><h3>{u.nome}</h3><Lista itens={u.itens.map((o) => <><b>Objeto de Conhecimento {o.num}:</b> {o.titulo}</>)} /></Fragment>)}
     <h2>Dados da disciplina</h2>
     <p>Análise e Desenvolvimento de Sistemas, 2º período, 66 horas, semestre {so.semestre}. Prof. Alexsander Farias.</p>
   </>

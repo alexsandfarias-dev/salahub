@@ -39,15 +39,17 @@ export function Aulas({ aulas, menu }: { aulas: Aula[]; menu: () => void }) {
 
       <div className="filtros" role="group" aria-label="Filtrar aulas">{FILTROS.map((f) => <button key={f} aria-pressed={f === filtro} onClick={() => setFiltro(f)}>{f}<small>{passa(f).length}</small></button>)}</div>
       {lista.length ? (
-        <ul className="cartoes">{lista.map(({ a, total, p, fav }) => (
+        [...new Set(lista.map((x) => x.a.bloco))].map((u) => <section key={u} className="unidade-l"><h2>{u}</h2>
+        <ul className="cartoes">{lista.filter((x) => x.a.bloco === u).map(({ a, total, p, fav }) => (
           <li key={a.n} className="cartao">
             <button className="ic estrela" aria-pressed={fav} aria-label={`${fav ? "Tirar das favoritas" : "Favoritar"}: Aula ${a.n}`} onClick={() => acoes.favoritar(a.n)}><Star size={19} /></button>
-            <small>Aula {a.n}, {a.data}</small>
-            <h2><a href={`#so-${a.n}`}>{a.titulo}</a></h2>
+            <small>{a.data}</small>
+            <h2><a href={`#so-${a.n}`}>Aula {a.n}</a></h2>
+            <ul className="ocs">{a.oc.map((o) => <li key={o.num}><b>OC {o.num}:</b> {o.titulo}</li>)}</ul>
             <p>{total} etapas{temSimulacoes(a) && ", com simuladores"}</p>
             <div className="cart-pe">{p === 100 ? <span className="ok"><Check size={17} aria-hidden="true" />Concluída</span> : p ? <><i className="barra"><b style={{ width: `${p}%` }} /></i><span>{p}%</span></> : <span>Não iniciada</span>}</div>
           </li>
-        ))}</ul>
+        ))}</ul></section>)
       ) : <p className="vazio">{VAZIO[filtro]}</p>}
       <footer>Prof. Alexsander Farias. {usuario ? "O progresso e as anotações ficam na sua conta." : "O progresso e as anotações ficam só neste navegador."} <a href="#privacidade">Privacidade</a></footer>
     </main>

@@ -1,19 +1,20 @@
 import { CalendarDays, Check, ChevronDown, LayoutGrid, LogIn, Moon, Search, Sun, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { etapasDa } from "../aulas";
+import { etapasDa, inicioDo } from "../aulas";
 import { buscar } from "../busca";
 import { contasLigadas, useSessao } from "../conta";
 import { so } from "../dados/so";
+import { porUnidade, unidadeDo } from "../dados/unidades";
 import { acoes, progresso, useEstado } from "../estado";
 import { ehAula, type Aula } from "../tipos";
 import { Avatar } from "./Moldura";
 
-export function Lateral({ aulas, atual, perfil, plano, aberta, fechar }: { aulas: Aula[]; atual?: number; perfil: boolean; plano: boolean; aberta: boolean; fechar: () => void }) {
+export function Lateral({ aulas, atual, oc, perfil, plano, aberta, fechar }: { aulas: Aula[]; atual?: number; oc?: number; perfil: boolean; plano: boolean; aberta: boolean; fechar: () => void }) {
   const e = useEstado(), { fase, usuario } = useSessao();
   const [q, setQ] = useState("");
   const campo = useRef<HTMLInputElement>(null), raiz = useRef<HTMLElement>(null);
-  const unidades = useMemo(() => [...new Set(aulas.map((a) => a.bloco))].map((nome) => ({ nome, aulas: aulas.filter((a) => a.bloco === nome) })), [aulas]);
-  const daAtual = aulas.find((a) => a.n === atual)?.bloco;
+  const unidades = useMemo(() => porUnidade(aulas), [aulas]);
+  const daAtual = oc ? unidadeDo(oc) : aulas.find((a) => a.n === atual)?.bloco;
   const [abertas, setAbertas] = useState<string[]>(() => [daAtual ?? unidades[0].nome]);
   useEffect(() => { if (daAtual) setAbertas((x) => (x.includes(daAtual) ? x : [...x, daAtual])); }, [daAtual]);
   const achados = useMemo(() => buscar(aulas.map((aula) => ({ aula, etapas: etapasDa(aula) })), q), [aulas, q]);
@@ -48,7 +49,7 @@ export function Lateral({ aulas, atual, perfil, plano, aberta, fechar }: { aulas
         {q.trim() ? (
           <div aria-live="polite">
             <p className="lat-rot">{achados.length ? `${achados.length} ${achados.length === 1 ? "aula encontrada" : "aulas encontradas"}` : "Nada encontrado. Tente outra palavra."}</p>
-            {achados.map((x) => <a key={x.aula.n} className="lat-aula" href={`#so-${x.aula.n}${x.etapa ? `-${x.etapa + 1}` : ""}`} onClick={sair}><i>{x.aula.n}</i><span>{x.aula.titulo}{x.trecho && <small>{x.trecho}</small>}</span></a>)}
+            {achados.map((x) => <a key={x.aula.n} className="lat-aula" href={`#so-${x.aula.n}${x.etapa ? `-${x.etapa + 1}` : ""}`} onClick={sair}><i>{x.aula.n}</i><span>Aula {x.aula.n}: {x.aula.titulo}{x.trecho && <small>{x.trecho}</small>}</span></a>)}
           </div>
         ) : (
           <>
@@ -60,9 +61,9 @@ export function Lateral({ aulas, atual, perfil, plano, aberta, fechar }: { aulas
               return (
                 <div key={u.nome} className="unid">
                   <button aria-expanded={on} onClick={() => setAbertas(on ? abertas.filter((x) => x !== u.nome) : [...abertas, u.nome])}><span><small>{num}</small>{nome}</span><ChevronDown size={18} aria-hidden="true" /></button>
-                  {on && u.aulas.map((a) => {
-                    const p = progresso(e, a.n, etapasDa(a).length);
-                    return <a key={a.n} className="lat-aula" href={`#so-${a.n}`} aria-current={a.n === atual ? "page" : undefined} onClick={sair}><i className={p === 100 ? "feita" : ""}>{p === 100 ? <Check size={14} aria-label="Concluída" /> : a.n}</i><span>{a.titulo}</span></a>;
+                  {on && u.itens.map(({ aula: a, num, titulo }) => {
+                    const feita = progresso(e, a.n, etapasDa(a).length) === 100, aqui = oc ? oc === num : a.n === atual;
+                    return <a key={num} className="lat-aula" href={`#so-${a.n}${num === a.oc[0].num ? "" : `-${inicioDo(a, num)}`}`} aria-current={aqui ? "page" : undefined} onClick={sair}><span><small><b>OC {num}</b>Aula {a.n}, {a.data}{feita && <Check size={15} aria-label="Concluída" />}</small>{titulo}</span></a>;
                   })}
                 </div>
               );

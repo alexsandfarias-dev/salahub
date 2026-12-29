@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, Check, ChevronUp, FlaskConical, Maximize, Menu, 
 import { Fragment, useEffect, useRef, useState } from "react";
 import { useSessao } from "../conta";
 import { acoes, progresso, useEstado } from "../estado";
+import { unidadeDo } from "../dados/unidades";
 import type { Aula, Etapa } from "../tipos";
 import { Cronometro } from "./Cronometro";
 
@@ -54,7 +55,7 @@ export function TelaAula({ aula, proxima, etapas, etapa, menu }: Props) {
     <>
       <div className="topo">
         <button className="ic menu" aria-label="Menu" onClick={menu}><Menu size={21} /></button>
-        <p className="trilha"><a href="#aulas">Aulas</a><span>/</span><b>Aula {aula.n}: {aula.titulo}</b></p>
+        <p className="trilha"><a href="#aulas">Aulas</a><span>/</span><b>Aula {aula.n}{etapas[k].oc ? `, ${etapas[k].parte}` : `: ${aula.titulo}`}</b></p>
         <div className="acoes">
           <button className="ac so-ic" aria-pressed={fav} aria-label={fav ? "Tirar das favoritas" : "Favoritar"} title={fav ? "Tirar das favoritas" : "Favoritar"} onClick={() => acoes.favoritar(aula.n)}><Star size={19} /></button>
           <button className="ac" aria-expanded={notas} aria-label="Anotações" title="Anotações" onClick={() => setNotas(!notas)}><NotebookPen size={19} aria-hidden="true" /><span className="txt">Anotações</span></button>
@@ -64,7 +65,7 @@ export function TelaAula({ aula, proxima, etapas, etapa, menu }: Props) {
       </div>
 
       <div className={`meio ${notas ? "com-notas" : ""}`}>
-        <main className="palco"><section className="etapa" key={k}>{etapas[k].corpo}</section></main>
+        <main className="palco"><section className="etapa" key={k}>{k === 0 && <div className="ident"><p>{aula.bloco}</p>{aula.oc.map((o) => <p key={o.num}><b>Objeto de Conhecimento {o.num}:</b> {o.titulo}{unidadeDo(o.num) !== aula.bloco && ` (${unidadeDo(o.num).split(":")[0]})`}</p>)}</div>}{etapas[k].corpo}</section></main>
         {notas && (
           <aside className="notas" aria-label="Anotações">
             <div><h2>Anotações</h2><button className="ic" aria-label="Fechar as anotações" onClick={() => setNotas(false)}><X size={20} /></button></div>
