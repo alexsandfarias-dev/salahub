@@ -1,12 +1,12 @@
 import { Check, Eye, EyeOff, FlaskConical, NotebookPen, Smartphone } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { conta, demonstracao, mensagem, useSessao } from "../conta";
-import { Marca, Voltar } from "./Moldura";
+import { Marca } from "./Moldura";
 
 export type ModoEntrar = "entrar" | "cadastro" | "senha";
 const TEXTO: Record<ModoEntrar, [string, string, string]> = {
-  entrar: ["Entre na sua conta", "Continue as aulas de onde parou, em qualquer aparelho.", "Entrar"],
-  cadastro: ["Crie sua conta", "Guarde seu progresso, suas favoritas e suas anotações.", "Criar conta"],
+  entrar: ["Entre na sua conta", "Entre para acessar as aulas.", "Entrar"],
+  cadastro: ["Crie sua conta", "Use seu e-mail ou sua conta Google.", "Criar conta"],
   senha: ["Crie uma nova senha", "Informe seu e-mail e enviaremos um link.", "Enviar link"],
 };
 
@@ -17,7 +17,6 @@ export function Entrar({ modo }: { modo: ModoEntrar }) {
   const [erro, setErro] = useState(""), [ocupado, setOcupado] = useState(false), [enviado, setEnviado] = useState(false);
   const [titulo, sub, acao] = TEXTO[modo];
   useEffect(() => { document.title = `${titulo} | SalaHub`; setErro(""); setEnviado(false); setSenha(""); }, [modo, titulo]);
-  useEffect(() => { if (fase === "dentro") location.hash = "aulas"; }, [fase]);
 
   const tentar = async (f: () => Promise<void>) => {
     setErro(""); setOcupado(true);
@@ -37,10 +36,11 @@ export function Entrar({ modo }: { modo: ModoEntrar }) {
   return (
     <div className="porta">
       <main className="porta-form">
-        <header className="porta-topo"><Marca /><Voltar>Continuar sem conta</Voltar></header>
+        <header className="porta-topo"><Marca /></header>
         <div className="porta-meio">
           {modo !== "senha" && <nav className="porta-abas" aria-label="Acesso"><a href="#entrar" aria-current={modo === "entrar" ? "page" : undefined}>Entrar</a><a href="#cadastro" aria-current={modo === "cadastro" ? "page" : undefined}>Criar conta</a></nav>}
           <h1>{titulo}</h1><p className="sub">{sub}</p>
+          {fase === "falhou" && <div className="erro caiu" role="alert">Não foi possível carregar o login. Verifique a internet. <button className="vo" type="button" onClick={() => location.reload()}>Tentar de novo</button></div>}
           {demonstracao && <p className="demo">Esta é uma prévia. Invente um e-mail e uma senha: nada é enviado nem guardado.</p>}
           {modo !== "senha" && <><button className="google" type="button" disabled={ocupado} onClick={() => tentar(() => conta.entrarGoogle(manter))}>Continuar com o Google</button><p className="ou"><span>ou use seu e-mail</span></p></>}
           {enviado ? (

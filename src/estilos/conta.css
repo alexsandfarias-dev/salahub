@@ -28,10 +28,13 @@
 .google:hover{background:var(--soft)}
 
 /* Login */
+.abertura{display:grid;place-content:center;justify-items:center;gap:16px;min-height:100vh;color:var(--mut)}
+.abertura img{animation:pulsa .9s ease-in-out infinite alternate}
+.caiu{margin-bottom:16px}
+.caiu .vo{margin-top:8px}
 .porta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh;min-height:100dvh}
 .porta-form{display:flex;flex-direction:column;gap:16px;padding:20px clamp(20px,4vw,56px) 24px}
 .porta-topo{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.porta-topo .volta{font-size:16px}
 .porta h1{font-size:30px}
 .porta-abas{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:22px;border-radius:12px;background:var(--hov)}
 .porta-abas a{display:grid;place-items:center;min-height:44px;border-radius:9px;color:var(--mut);text-decoration:none;font-weight:var(--medio)}

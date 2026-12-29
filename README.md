@@ -30,7 +30,7 @@ Abra o endereço que aparecer no terminal, em geral http://localhost:5173/salahu
 | `src/conta/` | Login e banco de dados. A configuração do Firebase fica em `config.ts` |
 | `firestore.rules` | Regras do banco: cada pessoa só acessa a própria ficha |
 | `src/componentes/` | Peças usadas por várias aulas. Em `recursos.tsx`: quadrinhos, carrossel, cartões, mapa mental e resumo narrado. Em `atividades.tsx`: roteiro, equipes, debate, perguntas sorteadas e entrega |
-| `src/estado.ts` | Progresso, favoritas e anotações, salvos na conta ou, sem login, no navegador |
+| `src/estado.ts` | Progresso, favoritas e anotações, salvos na conta |
 | `src/estilos/` | Cores (`index.css`), telas (`telas.css` e `conta.css`) e conteúdo das aulas (`aulas.css`) |
 | `DESIGN.md` | Cores, pesos de fonte e regras de uso |
 
@@ -38,6 +38,10 @@ Abra o endereço que aparecer no terminal, em geral http://localhost:5173/salahu
 
 1. Crie `src/aulas/soNN.tsx` no formato de `so02.tsx`. Use `emPartes(aula, atividades, depois)`: cerca de 1h30 de aula e 1h30 de atividades em sala.
 2. Registre a aula em `src/aulas/index.tsx`.
+
+## Login obrigatório
+
+Quem abre o site vê a tela de login. As aulas aparecem depois de entrar. Isso organiza o acesso, mas não protege segredos: o repositório e os arquivos do site são públicos.
 
 ## Ligar o Firebase
 

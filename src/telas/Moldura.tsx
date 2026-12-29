@@ -6,6 +6,9 @@ export const Voltar = ({ para = "#aulas", children = "Voltar para as aulas" }: {
 
 export const Marca = () => <a className="marca" href="#aulas"><img src={`${import.meta.env.BASE_URL}icone.svg`} alt="" width="34" height="34" /><span>Sala<b>Hub</b></span></a>;
 
+/** Aparece enquanto se descobre se há alguém conectado. */
+export const Abertura = () => <main className="abertura" role="status"><img src={`${import.meta.env.BASE_URL}icone.svg`} alt="" width="56" height="56" /><span>Abrindo o SalaHub</span></main>;
+
 /** Foto da conta Google ou as iniciais do nome. */
 export function Avatar({ nome, foto, grande }: { nome: string; foto: string | null; grande?: boolean }) {
   const [falhou, setFalhou] = useState(false);
