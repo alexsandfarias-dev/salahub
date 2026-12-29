@@ -29,29 +29,41 @@
 
 /* Login */
 .porta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh;min-height:100dvh}
-.porta-form{display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:32px clamp(20px,5vw,72px)}
-.porta-meio{width:100%;max-width:420px;margin-inline:auto}
-.porta .sub{margin-bottom:26px}
-.porta form{display:grid;gap:18px}
-.ou{display:flex;align-items:center;gap:14px;margin:20px 0;color:var(--mut)}
+.porta-form{display:flex;flex-direction:column;gap:16px;padding:20px clamp(20px,4vw,56px) 24px}
+.porta-topo{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.porta-topo .volta{font-size:16px}
+.porta h1{font-size:30px}
+.porta-abas{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:22px;border-radius:12px;background:var(--hov)}
+.porta-abas a{display:grid;place-items:center;min-height:44px;border-radius:9px;color:var(--mut);text-decoration:none;font-weight:var(--medio)}
+.porta-abas a:hover{color:var(--ink)}
+.porta-abas [aria-current]{background:var(--bg);color:var(--acc);box-shadow:0 1px 3px #0003}
+.porta .bt{width:100%;justify-content:center}
+.porta-meio{width:100%;max-width:420px;margin:auto}
+.porta .sub{margin:2px 0 18px}
+.porta form{display:grid;gap:14px}
+.ou{display:flex;align-items:center;gap:14px;margin:12px 0;color:var(--mut);font-size:16px}
 .ou::before,.ou::after{content:"";flex:1;height:1px;background:var(--line)}
 .campo{display:grid;grid-template-columns:1fr auto;align-items:center}
 .campo>a{font-size:16px}
 .com-olho{position:relative;grid-column:1/-1}
 .com-olho input{padding-right:54px!important}
 .com-olho button{position:absolute;right:3px;bottom:3px}
-.campo small{grid-column:1/-1;margin-top:6px;color:var(--mut);font-size:15px}
-.porta .marcar{display:flex;gap:12px;font-weight:400;cursor:pointer}
-.marcar input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--btn)}
-.marcar small{display:block;color:var(--mut);font-size:15px}
-.troca{margin:22px 0 10px}
-.demo{margin:-8px 0 22px;padding:12px 16px;border-radius:10px;background:var(--soft)}
+.campo small{color:var(--mut);font-size:15px}
+.porta .marcar{display:flex;align-items:center;gap:12px;min-height:32px;font-weight:400;cursor:pointer}
+.marcar input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--btn)}
+.troca{margin-top:18px}
+.porta .miudo{margin-top:14px}
+.demo{margin:0 0 16px;padding:8px 14px;font-size:15px;line-height:1.4;border-radius:10px;background:var(--soft)}
 .aviso{display:flex;gap:12px;padding:18px;border-radius:12px;background:var(--sel);overflow-wrap:anywhere}
 .aviso svg{flex:none;margin-top:3px;color:var(--acc)}
 .porta-arte{position:sticky;top:16px;height:calc(100vh - 32px);display:grid;align-content:center;justify-items:center;gap:36px;margin:16px 16px 16px 0;padding:40px;border-radius:24px;background:var(--deep);color:#fff}
-.porta-arte>p{max-width:24ch;text-align:center;font-size:25px;line-height:1.35;text-wrap:balance}
+.porta-texto{width:min(360px,100%)}
+.porta-texto p{font-size:26px;line-height:1.25;font-weight:var(--medio)}
+.porta-texto ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+.porta-texto li{display:flex;align-items:center;gap:12px}
+.porta-texto svg{flex:none;color:var(--gold)}
 .arte{width:min(360px,100%)}
-.arte .cam{justify-content:center;font-size:18px}
+.arte .cam{justify-content:center;font-size:18px;min-height:54px;padding-block:10px}
 .arte .c2{background:var(--gold);color:#2b1f05}
 .arte .c4{background:#101a45}
 
@@ -94,6 +106,19 @@
 .texto ul{padding-left:1.2em;margin:0}
 .texto .volta{margin-top:28px}
 
+/* Janela baixa, como a de notebooks: tudo cabe sem rolar. */
+@media(max-height:720px) and (min-width:601px){
+.porta-form{gap:6px;padding-block:12px}
+.porta-abas{margin-bottom:12px}
+.porta h1{font-size:26px}
+.porta .sub{margin-bottom:12px}
+.porta input:not([type=checkbox]),.google{min-height:44px}
+.com-olho button{bottom:0}
+.porta form{gap:10px}
+.ou{margin:8px 0}
+.porta .miudo{margin-top:8px}
+.porta-arte{gap:24px;padding:24px}
+}
 @media(max-width:900px){
 .porta{grid-template-columns:minmax(0,1fr)}
 .porta-arte{position:sticky;top:16px;height:calc(100vh - 32px);display:none}
