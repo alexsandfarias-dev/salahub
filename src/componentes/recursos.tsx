@@ -121,3 +121,6 @@ export function ResumoNarrado({ cenas }: { cenas: Cena[] }) {
     </section>
   );
 }
+
+/** Figuras lado a lado em uma cena do resumo narrado. */
+export const Elenco = (...x: ReactNode[]) => <>{x.map((y, i) => <span key={i} className="contents">{y}</span>)}</>;

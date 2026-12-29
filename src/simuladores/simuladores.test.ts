@@ -3,6 +3,7 @@ import { acessar, tempoMedio } from "./logica-cache";
 import { resumir, simular, type Programa } from "./logica-multiprogramacao";
 import { ciclosCom, ciclosSem, agendar } from "./logica-pipeline";
 import { DEFEITOS, segundos, tempoCompilado, tempoInterpretado } from "./logica-codigo";
+import { memoriaEditor, rodizio, transmitir, usoDaCpu } from "./logica-concorrencia";
 import { lerBloco, usoUtil } from "./logica-es";
 
 const P: Programa[] = [{ nome: "Planilha", trechos: [["cpu", 2], ["es", 4], ["cpu", 2]] }, { nome: "Navegador", trechos: [["cpu", 3], ["es", 3], ["cpu", 2]] }];
@@ -68,4 +69,24 @@ describe("caminho do código", () => {
     expect(segundos(10, 5)).toBe(16);
     expect(segundos(10, 0.48)).toBeCloseTo(166.7, 1);
   });
+});
+
+describe("concorrência", () => {
+  it("dois núcleos terminam na metade do tempo", () => {
+    const um = rodizio(3, 4, 1), dois = rodizio(3, 4, 2);
+    expect([um.length, dois.length]).toEqual([12, 6]);
+    expect(Math.max(...um.map((x) => x.length))).toBe(1);
+    for (const t of dois) expect(new Set(t).size).toBe(t.length);
+  });
+  it("mais programas na memória ocupam mais a CPU", () => {
+    expect(Math.round(usoDaCpu(1, 0.8) * 100)).toBe(20);
+    expect(Math.round(usoDaCpu(10, 0.8) * 100)).toBe(89);
+  });
+  it("um buffer maior trava menos e demora mais para começar", () => {
+    const r = [1, 4, 6].map((c) => { const t = transmitir(c); return [t.findIndex((x) => x.toca), t.filter((x) => x.travou).length]; });
+    expect(r[0][1]).toBeGreaterThan(r[1][1]); expect(r[1][1]).toBeGreaterThan(r[2][1]); expect(r[2][1]).toBe(0);
+    expect(r[0][0]).toBeLessThan(r[1][0]); expect(r[1][0]).toBeLessThan(r[2][0]);
+    for (const c of [1, 4, 6]) expect(transmitir(c).filter((x) => x.toca).length).toBe(16);
+  });
+  it("código reentrante economiza memória", () => expect([memoriaEditor(40, false), memoriaEditor(40, true)]).toEqual([8000, 2150]));
 });

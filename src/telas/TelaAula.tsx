@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, Check, ChevronUp, FlaskConical, Maximize, Menu, Minimize, NotebookPen, PencilLine, Star, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { useSessao } from "../conta";
 import { acoes, progresso, useEstado } from "../estado";
 import type { Aula, Etapa } from "../tipos";
@@ -75,7 +75,7 @@ export function TelaAula({ aula, proxima, etapas, etapa, menu }: Props) {
       </div>
 
       <div className="pe" ref={pe}>
-        {indice && <div className="indice" ref={lista} role="group" aria-label="Etapas da aula">{etapas.map((x, i) => <a key={i} href={url(i)} aria-current={i === k ? "step" : undefined} onClick={() => setIndice(false)}><i className={vistas.includes(i) ? "vista" : ""}>{i + 1}</i><span>{x.t}</span>{icone(x.t)}</a>)}</div>}
+        {indice && <div className="indice" ref={lista} role="group" aria-label="Etapas da aula">{etapas.map((x, i) => <Fragment key={i}>{x.parte && x.parte !== etapas[i - 1]?.parte && <h4>{x.parte}</h4>}<a href={url(i)} aria-current={i === k ? "step" : undefined} onClick={() => setIndice(false)}><i className={vistas.includes(i) ? "vista" : ""}>{i + 1}</i><span>{x.t}</span>{icone(x.t)}</a></Fragment>)}</div>}
         <a className="vo" href={antes} aria-disabled={antes ? undefined : true}><ArrowLeft size={19} aria-hidden="true" /><span className="txt">Voltar</span></a>
         <button className="onde" aria-expanded={indice} onClick={() => setIndice(!indice)}>
           <span><b>Etapa {k + 1} de {total}</b><em>{etapas[k].t}</em><ChevronUp size={18} aria-hidden="true" /></span>

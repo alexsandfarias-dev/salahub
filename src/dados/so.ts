@@ -43,12 +43,12 @@ export const so: Disciplina = {
     "Aplicativo pedindo acesso à câmera: o SO controla a permissão."
    ],
    "exercicios": [
-    "Com suas palavras, explique o que é um sistema operacional.",
-    "Diferencie abstração do hardware e gerência de recursos, com um exemplo de cada.",
-    "Que problema do processamento em lote a multiprogramação ajudou a resolver?",
-    "Abra o Gerenciador de Tarefas e registre o uso de CPU e memória de três processos."
+    "Quais são os dois objetivos principais de um SO? Explique cada um com um exemplo.",
+    "Por que a abstração de recursos é importante para quem desenvolve aplicativos?",
+    "Compare as visões de máquina estendida e de gerenciador de recursos.",
+    "Escolha uma geração e explique como o hardware da época mudou o SO."
    ],
-   "leitura": "MAZIERO, Sistemas Operacionais: Conceitos e Mecanismos (2019), cap. 1."
+   "leitura": "TANENBAUM e BOS, Sistemas operacionais modernos (2016), seções 1.1 e 1.2; SILBERSCHATZ, GALVIN e GAGNE, Fundamentos de sistemas operacionais (2015), seção 1.1."
   },
   {
    "n": 2,
@@ -94,7 +94,7 @@ export const so: Disciplina = {
     "A cache responde em 2 ns e a falta custa 102 ns no total. Com 95% de acertos, qual é o tempo médio de acesso?",
     "Por que não fazer toda a memória do computador com a tecnologia da cache?"
    ],
-   "leitura": "MAZIERO, Sistemas Operacionais: Conceitos e Mecanismos (2019), seções 1.3, 2.2 e 4.3."
+   "leitura": "TANENBAUM e BOS, Sistemas operacionais modernos (2016), seções 1.3 e 1.4; SILBERSCHATZ, GALVIN e GAGNE, Fundamentos de sistemas operacionais (2015), seções 1.2.2, 1.3, 1.4 e 1.8."
   },
   {
    "n": 3,
@@ -135,10 +135,10 @@ export const so: Disciplina = {
     "Programa que pede uma DLL ausente: falha na ligação dinâmica."
    ],
    "exercicios": [
-    "Um pipeline ideal tem 5 estágios de 1 ciclo. Quantos ciclos levam 10 instruções, com e sem pipeline?",
-    "Qual é a diferença entre linker e loader?",
-    "Compare compilador e interpretador em desempenho e facilidade de teste.",
-    "Por que o SO usa drivers em vez de conhecer todos os dispositivos?"
+    "Um pipeline ideal tem 5 estágios de 1 ciclo. Quantos ciclos levam 10 instruções, com e sem pipeline? Qual é o ganho?",
+    "Por que o sistema operacional usa drivers em vez de conhecer todos os aparelhos?",
+    "Em uma cópia de um arquivo grande, por que o DMA é melhor do que uma interrupção por palavra?",
+    "Escreva a resposta que você daria ao cliente do início da aula."
    ],
    "leitura": "TANENBAUM e BOS, Sistemas operacionais modernos (2016), seções 1.3.1, 1.3.4, 1.3.5, 1.8.3 e 5.1; SILBERSCHATZ, GALVIN e GAGNE, Fundamentos de sistemas operacionais (2015), seções 1.2.3, 2.5, 2.8.1, 8.1 e 13.2."
   },
@@ -181,12 +181,12 @@ export const so: Disciplina = {
     "Fila da impressora do laboratório: spooling."
    ],
    "exercicios": [
-    "Com um único núcleo pode haver concorrência? E paralelismo?",
-    "Classifique: tecla pressionada, divisão por zero, fim de leitura do disco.",
-    "Qual é a vantagem do DMA?",
-    "Diferencie buffering e spooling."
+    "Com um único núcleo pode haver concorrência? E paralelismo? Use um exemplo do seu trabalho.",
+    "Cada programa espera E/S em 80% do tempo. Qual é o uso da CPU com 1 e com 3 programas na memória?",
+    "Descreva, em ordem, o que acontece desde que o disco termina a leitura até o programa voltar a executar.",
+    "Uma escola tem 30 computadores e uma impressora. Que problemas aparecem sem spooling? O que acontece se o disco ficar cheio?"
    ],
-   "leitura": "MAZIERO, Sistemas Operacionais: Conceitos e Mecanismos (2019), seções 2.2, 4.3 e 20.5."
+   "leitura": "TANENBAUM e BOS, Sistemas operacionais modernos (2016), seções 1.2.3, 2.1.7, 5.1.5 e 5.3.2 a 5.3.4; SILBERSCHATZ, GALVIN e GAGNE, Fundamentos de sistemas operacionais (2015), seções 1.2.1, 1.4, 3.2.3, 8.5.4, 13.2.2 e 13.4."
   },
   {
    "n": 5,

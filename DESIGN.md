@@ -42,3 +42,7 @@ Source Sans 3 em toda a interface.
 | `.bt` | A ação principal, uma por tela |
 | `.vo` | Ações secundárias |
 | `.ic` | Só ícone, sempre com `aria-label` |
+
+## Atividades em sala
+
+Cada modo de trabalho tem sempre a mesma cor no roteiro: individual (`--cat1`), dupla (`--cat2`), equipe (`--cat3`) e turma toda (`--cat4`). O nome do modo aparece escrito, para não depender só da cor.

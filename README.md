@@ -24,19 +24,19 @@ Abra o endereço que aparecer no terminal, em geral http://localhost:5173/salahu
 | Pasta | Conteúdo |
 |---|---|
 | `src/dados/` | Cronograma e textos da disciplina, conforme o plano de ensino |
-| `src/aulas/` | Aulas com simulações próprias (`so01.tsx`, `so02.tsx`, `so03.tsx`) e a aula padrão (`padrao.tsx`) |
+| `src/aulas/` | Aulas com simulações próprias (`so01.tsx` a `so04.tsx`) e a aula padrão (`padrao.tsx`) |
 | `src/simuladores/` | Simuladores e a lógica deles, com testes |
 | `src/telas/` | Menu lateral, lista de aulas, tela da aula, login, perfil e privacidade |
 | `src/conta/` | Login e banco de dados. A configuração do Firebase fica em `config.ts` |
 | `firestore.rules` | Regras do banco: cada pessoa só acessa a própria ficha |
-| `src/componentes/` | Peças usadas por várias aulas. Em `recursos.tsx`: quadrinhos, carrossel, cartões, mapa mental e resumo narrado |
+| `src/componentes/` | Peças usadas por várias aulas. Em `recursos.tsx`: quadrinhos, carrossel, cartões, mapa mental e resumo narrado. Em `atividades.tsx`: roteiro, equipes, debate, perguntas sorteadas e entrega |
 | `src/estado.ts` | Progresso, favoritas e anotações, salvos na conta ou, sem login, no navegador |
 | `src/estilos/` | Cores (`index.css`), telas (`telas.css` e `conta.css`) e conteúdo das aulas (`aulas.css`) |
 | `DESIGN.md` | Cores, pesos de fonte e regras de uso |
 
 ## Criar uma aula com simulações
 
-1. Crie `src/aulas/soNN.tsx` no formato de `so02.tsx`.
+1. Crie `src/aulas/soNN.tsx` no formato de `so02.tsx`. Use `emPartes(aula, atividades, depois)`: cerca de 1h30 de aula e 1h15 de atividades em sala.
 2. Registre a aula em `src/aulas/index.tsx`.
 
 ## Ligar o Firebase
