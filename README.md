@@ -32,3 +32,15 @@ O SalaHub reúne os materiais das aulas, o plano de ensino e as atividades de Si
 Abra o [SalaHub](https://alexsandfarias-dev.github.io/salahub/) e entre com sua conta. Se for seu primeiro acesso, selecione **Fazer cadastro**, confirme seu e-mail e aguarde a liberação do professor.
 
 Na página de aulas, escolha um tema ou selecione **Continue de onde parou** para retomar seus estudos.
+
+## Autoria e direitos autorais
+
+**Criação e autoria do SalaHub - Prof. Alexsand F. de Souza.**
+
+© Prof. Alexsand F. de Souza. Todos os direitos reservados sobre o código e os materiais didáticos originais de sua autoria. Materiais e componentes de terceiros seguem suas próprias licenças e condições de uso.
+
+A reprodução total ou parcial, a adaptação e a redistribuição do conteúdo protegido exigem autorização prévia e expressa do titular, ressalvadas as permissões já concedidas e as exceções previstas em lei. O art. 24, II, assegura o crédito de autoria, o art. 29 trata da autorização para uso da obra e os arts. 46 a 48 estabelecem limitações aos direitos autorais. [Lei nº 9.610/1998](https://www.planalto.gov.br/ccivil_03/leis/l9610.htm).
+
+A violação de direitos autorais pode constituir crime, conforme o caso. Para os materiais didáticos, aplica-se o art. 184 do Código Penal. Para o programa de computador, há previsão específica no art. 12 da Lei do Software. [Código Penal, art. 184](https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#art184) · [Lei nº 9.609/1998, art. 12](https://www.planalto.gov.br/ccivil_03/leis/l9609.htm).
+
+Enquanto o repositório for público, a visualização e a criação de forks dentro da plataforma seguem os termos do GitHub. [Termos do GitHub, seção D.5](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#5-license-grant-to-other-users).
