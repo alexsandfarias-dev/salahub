@@ -46,3 +46,7 @@ Source Sans 3 em toda a interface.
 ## Atividades em sala
 
 Cada modo de trabalho tem sempre a mesma cor no roteiro: individual (`--cat1`), dupla (`--cat2`), equipe (`--cat3`) e turma toda (`--cat4`). O nome do modo aparece escrito, para não depender só da cor.
+
+## Posição do conteúdo nas aulas
+
+Título, frase de apoio, botões e resultados ficam no centro. Listas, tabelas e textos longos ficam alinhados à esquerda dentro do bloco. Em telas grandes, `src/telas/ajuste.ts` diminui a etapa até caber na janela, sem deixar a letra menor que 14 px. O que ainda não couber rola entre o topo e o rodapé, sem ficar escondido.

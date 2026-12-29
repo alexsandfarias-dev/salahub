@@ -3,7 +3,7 @@
 .k1{background:var(--cat1)}.k2{background:var(--cat2)}.k3{background:var(--cat3)}.k4{background:var(--cat4)}
 .s1{background:var(--cat1)}.s2{background:var(--cat3)}.s3{background:var(--cat2)}.s4{background:var(--ok)}.s5{background:var(--cat4)}
 .kh{background:repeating-linear-gradient(45deg,var(--bor) 0 3px,transparent 3px 6px)}
-.etapa .legenda{list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px;padding:0;margin:0 0 16px;font-size:.8em;color:var(--mut)}
+.etapa .legenda{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;padding:0;margin:0 0 16px;font-size:.8em;color:var(--mut)}
 .etapa .legenda li{display:flex;align-items:center;gap:8px;margin:0}
 .legenda i{width:16px;height:16px;border-radius:4px;flex:none}
 .es18 .raia div{grid-template-columns:repeat(18,minmax(0,1fr))}
@@ -59,6 +59,7 @@
 @keyframes salta{from{opacity:0;transform:scale(.92)}
 }
 .bt+.fr{margin-top:18px!important}
+.cartoes-est{display:grid;justify-items:center}
 .hq .leg{font-size:.78em;line-height:1.35;text-align:center;margin-top:10px;color:var(--ink)}
 
 /* Carrossel e resumo narrado */
@@ -198,7 +199,7 @@ to{offset-distance:100%}
 .roteiro p{color:var(--mut);font-size:.88em;line-height:1.4}
 .roteiro strong{font-weight:var(--forte)}
 .modo{color:#fff;border-radius:8px;padding:5px 12px;font-size:.78em;font-weight:var(--medio);white-space:nowrap}
-.caso{display:grid;grid-template-columns:170px minmax(0,1fr);gap:28px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin-bottom:8px;animation:entra .25s ease-out}
+.caso{display:grid;grid-template-columns:170px minmax(0,1fr);gap:28px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:16px 24px;margin-bottom:8px;animation:entra .25s ease-out}
 .caso h3{margin-top:0}
 .caso .figura{display:grid;place-items:center;height:150px;border-radius:14px;background:var(--deep);color:#fff}
 .caso .figura svg{width:72px;height:72px;stroke-width:1.4}

@@ -58,9 +58,8 @@ export function Debate({ tese, sim, nao, rodadas }: { tese: string; sim: string[
     <>
       <p className="def">{tese}</p>
       <div className="dois"><div><h3>Grupo a favor</h3><p>Pensem em:</p><Lista itens={sim} /></div><div><h3>Grupo contra</h3><p>Pensem em:</p><Lista itens={nao} /></div></div>
-      <h3>Como vai funcionar</h3><Lista ordem itens={rodadas} />
-      <div className="dois votos"><div><h3>Votos antes</h3><Contador rotulo="A favor" n={v[0]} mudar={mudar(0)} /><Contador rotulo="Contra" n={v[1]} mudar={mudar(1)} /></div><div><h3>Votos depois</h3><Contador rotulo="A favor" n={v[2]} mudar={mudar(2)} /><Contador rotulo="Contra" n={v[3]} mudar={mudar(3)} /></div></div>
-      <p className="conta" aria-live="polite">{!houve ? "Votem antes de ouvir os argumentos e de novo no fim." : dif > 0 ? `O grupo a favor ganhou ${dif} ${dif === 1 ? "voto" : "votos"}.` : dif < 0 ? `O grupo a favor perdeu ${-dif} ${dif === -1 ? "voto" : "votos"}.` : "O total a favor não mudou. Alguém trocou de lado? Contem por quê."}</p>
+      <div className="debate-b"><div><h3>Como vai funcionar</h3><Lista ordem itens={rodadas} /></div><div><div className="dois votos"><div><h3>Votos antes</h3><Contador rotulo="A favor" n={v[0]} mudar={mudar(0)} /><Contador rotulo="Contra" n={v[1]} mudar={mudar(1)} /></div><div><h3>Votos depois</h3><Contador rotulo="A favor" n={v[2]} mudar={mudar(2)} /><Contador rotulo="Contra" n={v[3]} mudar={mudar(3)} /></div></div>
+      <p className="conta" aria-live="polite">{!houve ? "Votem antes de ouvir os argumentos e de novo no fim." : dif > 0 ? `O grupo a favor ganhou ${dif} ${dif === 1 ? "voto" : "votos"}.` : dif < 0 ? `O grupo a favor perdeu ${-dif} ${dif === -1 ? "voto" : "votos"}.` : "O total a favor não mudou. Alguém trocou de lado? Contem por quê."}</p></div></div>
     </>
   );
 }

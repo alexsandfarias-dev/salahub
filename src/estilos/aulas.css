@@ -9,16 +9,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bt:disabled{opacity:.55;cursor:default}
 @keyframes entra{from{opacity:0;transform:translateX(26px)}
 }
-.ident{border-left:4px solid var(--acc);padding:2px 0 2px 16px;margin-bottom:22px;font-size:.82em;line-height:1.45}
+.ident{padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--line);font-size:.82em;line-height:1.45;text-align:center}
 .ident p:first-child{color:var(--acc);font-weight:var(--forte)}
 .ident b{font-weight:var(--forte)}
-.etapa h2{font-size:clamp(27px,3.3vw,44px);letter-spacing:-.015em;margin-bottom:14px}
+.etapa h2{font-size:clamp(27px,3.1vw,44px);letter-spacing:-.015em;margin-bottom:12px;text-align:center}
 .etapa h3{font-size:1.18em;margin:20px 0 6px}
-.etapa .lead{color:var(--mut);max-width:62ch;margin-bottom:20px}
+.etapa .lead{color:var(--mut);max-width:62ch;margin:0 auto 20px;text-align:center;text-wrap:balance}
 .etapa ul,.etapa ol{padding-left:1.2em;margin:8px 0}
 .etapa li{margin:8px 0}
 .def{background:var(--deep);color:#fff;border-radius:12px;padding:22px 26px;font-size:1.15em;line-height:1.45;margin-bottom:18px!important}
-.fr{max-width:66ch;margin:0 0 12px!important}
+.fr{max-width:66ch;margin:0 auto 12px!important;text-align:center}
 .etapa .metas,.etapa .cart{list-style:none;padding:0;display:grid;gap:10px}
 .metas li,.cart li{background:var(--soft);border-radius:10px;padding:14px 20px;margin:0!important}
 .metas b{color:var(--acc)}
@@ -57,7 +57,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .jan span{margin-left:8px}
 .editor .bt{margin:18px 0 12px}
 .conta{color:var(--acc);font-weight:var(--medio);min-height:3.2em}
-.alt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.alt{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:18px}
 .alt [aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
 .etapa .passos{list-style:none;padding:0;counter-reset:p;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .passos li{counter-increment:p;background:var(--soft);border-radius:10px;padding:12px 16px;margin:0!important;animation:entra .4s ease-out both;animation-delay:calc(var(--i)*90ms)}
@@ -70,8 +70,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .raia .p0.on{background:var(--cat1)}
 .raia .p1.on{background:var(--cat2)}
 .raia .p2.on{background:var(--cat3)}
-.lin{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
-.lin .conta{flex:1 1 260px;min-height:0}
+.lin{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;align-items:center}
+.lin .conta{flex:1 0 100%;min-height:1.6em;text-align:center}
 .sem{grid-template-columns:200px minmax(0,1fr)}
 .faro{width:130px;margin:auto;background:var(--cat4);border-radius:26px;padding:18px;display:grid;gap:16px;justify-items:center}
 .faro i{width:84px;height:84px;border-radius:50%;background:#ffffff26}
@@ -94,6 +94,16 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
 .ops .certo{background:var(--ok);color:#fff;border-color:var(--ok)}
 .ops .erro{text-decoration:line-through;color:var(--mut)}
 .fb{font-size:17px;margin-top:6px!important;color:var(--acc);font-weight:var(--medio)}
+/* Botão sozinho e textos de apoio ficam no centro, como o título. */
+.etapa>.bt,.etapa>.vo{display:flex;width:max-content;max-width:100%;margin-inline:auto}
+.etapa>.conta{text-align:center}
+.etapa .def,.etapa p.refs{text-align:center}
+.etapa .metas+.lead{max-width:none;margin:0 0 -4px;text-align:left}
+.rolar .grade{justify-content:center}
+@media(min-width:1000px){.questoes{display:grid;grid-template-columns:1fr 1fr;gap:4px 40px}
+.debate-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;align-items:center}
+.debate-b .dois{margin-bottom:8px}
+}
 /* Aula 2 */
 .tl .raia{grid-template-columns:6.6em minmax(0,1fr)}
 .tl .raia div{grid-template-columns:repeat(16,minmax(0,1fr));gap:4px}
@@ -101,8 +111,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
 .tl .on.p0,.tl .on.p1{color:#fff}
 .tl .raia .p1.on{background:var(--cat2)}
 .tl .on.es{background:repeating-linear-gradient(45deg,var(--line) 0 6px,transparent 6px 12px);color:var(--ink)}
-.nums{display:flex;flex-wrap:wrap;gap:10px 40px;margin:4px 0 14px}
-.nums div{display:grid}
+.nums{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 48px;margin:4px 0 14px}
+.nums div{display:grid;text-align:center}
 .nums b{font-size:1.9em;line-height:1.1;color:var(--acc);font-variant-numeric:tabular-nums}
 .nums span{color:var(--mut);font-size:.85em}
 .rede{display:grid;gap:14px;margin-bottom:18px}

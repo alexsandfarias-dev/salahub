@@ -114,8 +114,8 @@ footer{margin-top:auto;padding-top:36px;font-size:14px;color:var(--mut)}
 .parar{width:100%;margin-top:8px}
 .meio{flex:1;display:grid;grid-template-columns:minmax(0,1fr)}
 .com-notas{grid-template-columns:minmax(0,1fr) 320px}
-.palco{padding:clamp(24px,3.4vw,48px) clamp(16px,4vw,56px)}
-.etapa{max-width:1060px;margin-inline:auto;font-size:clamp(18px,1.35vw,21px);line-height:1.6;animation:entra .25s ease-out}
+.palco{padding:clamp(24px,3.4vw,48px) clamp(16px,4vw,56px);outline:0}
+.etapa{width:100%;max-width:1060px;margin-inline:auto;font-size:clamp(18px,1.35vw,21px);line-height:1.6;animation:entra .25s ease-out}
 .notas{border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:10px;position:sticky;top:60px;height:calc(100vh - 134px)}
 .notas div{display:flex;justify-content:space-between;align-items:center}
 .notas h2{font-size:18px}
@@ -142,10 +142,19 @@ footer{margin-top:auto;padding-top:36px;font-size:14px;color:var(--mut)}
 .indice [aria-current]{background:var(--sel);color:var(--acc);font-weight:var(--medio)}
 .indice [aria-current] i{background:var(--btn);color:#fff}
 
+/* Em telas grandes, a aula ocupa a janela inteira: a etapa fica no centro, e só ela rola quando for muito longa. */
+@media(min-width:901px) and (min-height:480px){
+.area:has(>.meio){height:100vh;height:100dvh;min-height:0}
+.meio{min-height:0;grid-template-rows:minmax(0,1fr)}
+.palco{display:grid;align-content:safe center;overflow-y:auto;padding-block:clamp(16px,3.2vh,40px)}
+.etapa{zoom:var(--z,1);max-width:calc(1060px/var(--z,1))}
+.foco .etapa{max-width:calc(1500px/var(--z,1))}
+.notas{position:static;height:auto}
+}
 /* Apresentar */
 .foco .app{grid-template-columns:minmax(0,1fr)}
 .foco .lateral,.foco .menu,.foco .trilha a,.foco .trilha span,.foco .so-ic{display:none}
-.foco .etapa{max-width:1500px;font-size:clamp(20px,1.75vw,30px)}
+.foco .etapa{font-size:clamp(20px,1.75vw,30px)}
 .foco .etapa h2{font-size:clamp(30px,3.7vw,60px)}
 .fundo{display:none}
 

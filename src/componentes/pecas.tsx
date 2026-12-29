@@ -35,6 +35,7 @@ export function Questoes({ itens, opcoes = [], convite }: { itens: Questao[]; op
   return (
     <>
       <p className="placar lead" aria-live="polite">{certas ? `${certas} de ${itens.length} respondidas corretamente` : convite}</p>
+      <div className="questoes">
       {itens.map((q, i) => {
         const c = cliques[i], ok = c.includes(q.r);
         return (
@@ -44,6 +45,7 @@ export function Questoes({ itens, opcoes = [], convite }: { itens: Questao[]; op
           </fieldset>
         );
       })}
+      </div>
     </>
   );
 }

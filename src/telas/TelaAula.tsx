@@ -4,6 +4,7 @@ import { useAbertas, useSessao } from "../conta";
 import { acoes, useEstado } from "../estado";
 import { unidadeDo } from "../dados/unidades";
 import type { Aula, Etapa } from "../tipos";
+import { useAjuste } from "./ajuste";
 import { Cronometro } from "./Cronometro";
 
 interface Props { aula: Aula; proxima?: Aula; etapas: Etapa[]; etapa: number; menu: () => void }
@@ -16,7 +17,8 @@ export function TelaAula({ aula, proxima, etapas, etapa, menu }: Props) {
   const antes = k ? url(k - 1) : undefined, segue = abre(aula.n + 1);
   const depois = ultima ? (!segue ? undefined : proxima ? `#so-${proxima.n}` : "#aulas") : url(k + 1);
   const [foco, setFoco] = useState(false), [indice, setIndice] = useState(false), [notas, setNotas] = useState(false);
-  const pe = useRef<HTMLDivElement>(null), lista = useRef<HTMLDivElement>(null);
+  const pe = useRef<HTMLDivElement>(null), lista = useRef<HTMLDivElement>(null), palco = useRef<HTMLElement>(null);
+  useAjuste(palco, `${aula.n}-${k}-${foco}`);
   const fav = !!e.favoritas[aula.n], vistas = e.vistas[aula.n] ?? [];
 
   useEffect(() => { document.title = `Aula ${aula.n}: ${etapas[k].t} | SalaHub`; acoes.visitar(aula.n, k, !ultima || segue); setIndice(false); }, [aula, etapas, k, ultima, segue]);
@@ -66,7 +68,7 @@ export function TelaAula({ aula, proxima, etapas, etapa, menu }: Props) {
       </div>
 
       <div className={`meio ${notas ? "com-notas" : ""}`}>
-        <main className="palco"><section className="etapa" key={k}>{k === 0 && <div className="ident"><p>{aula.bloco}</p>{aula.oc.map((o) => <p key={o.num}><b>Objeto de Conhecimento {o.num}:</b> {o.titulo}{unidadeDo(o.num) !== aula.bloco && ` (${unidadeDo(o.num).split(":")[0]})`}</p>)}</div>}{etapas[k].corpo}</section></main>
+        <main className="palco" ref={palco} tabIndex={-1}><section className="etapa" key={k}>{k === 0 && <div className="ident"><p>{aula.bloco}</p>{aula.oc.map((o) => <p key={o.num}><b>Objeto de Conhecimento {o.num}:</b> {o.titulo}{unidadeDo(o.num) !== aula.bloco && ` (${unidadeDo(o.num).split(":")[0]})`}</p>)}</div>}{etapas[k].corpo}</section></main>
         {notas && (
           <aside className="notas" aria-label="Anotações">
             <div><h2>Anotações</h2><button className="ic" aria-label="Fechar as anotações" onClick={() => setNotas(false)}><X size={20} /></button></div>
