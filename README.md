@@ -1,68 +1,34 @@
-# SalaHub
+<p align="center">
+  <img src="public/icone.svg" width="64" height="64" alt="" />
+</p>
 
-Aulas web em etapas, com simulações e atividades. Feito com React, Vite, TypeScript e Tailwind. As contas e o progresso ficam no Firebase, sem servidor próprio.
+<h1 align="center">SalaHub</h1>
 
-## Usar no computador
+<p align="center">
+  <strong>Aulas interativas de Sistemas Operacionais</strong><br />
+  Estude por etapas, pratique com simulações e retome de onde parou.
+</p>
 
-Precisa do Node.js 22.12 ou mais novo. No Windows, basta abrir `abrir.bat`. Ou, no terminal:
+<p align="center">
+  <a href="https://alexsandfarias-dev.github.io/salahub/"><strong>Acessar o SalaHub ↗</strong></a>
+</p>
 
-```
-npm install
-npm run dev
-```
+---
 
-Abra o endereço que aparecer no terminal, em geral http://localhost:5173/salahub/.
+O SalaHub reúne os materiais das aulas, o plano de ensino e as atividades de Sistemas Operacionais. A turma pode consultar o cronograma, seguir o roteiro de cada aula e revisar os conteúdos antes ou depois dos encontros.
 
-| Comando | O que faz |
-|---|---|
-| `npm run dev` | Abre o site em modo de desenvolvimento |
-| `npm test` | Testa a lógica do progresso, da busca e dos simuladores |
-| `npm run build` | Confere os tipos e gera o site em `dist/` |
+## O que você encontra
 
-## Estrutura
+| Recurso | Como usar |
+| --- | --- |
+| **Aulas por etapas** | Siga a sequência da aula e avance no seu ritmo. |
+| **Simulações e atividades** | Experimente conceitos em aulas com simuladores e pratique com exercícios, debates e propostas em equipe. |
+| **Materiais de revisão** | Retome os temas com cartões, mapas mentais e resumos narrados, conforme a aula. |
+| **Progresso pessoal** | Veja as etapas já percorridas, retome a última etapa aberta e guarde aulas favoritas e anotações. |
+| **Plano e cronograma** | Consulte datas, objetivos da disciplina, critérios de avaliação e referências. |
 
-| Pasta | Conteúdo |
-|---|---|
-| `src/dados/` | Cronograma e textos da disciplina, conforme o plano de ensino |
-| `src/aulas/` | Aulas com simulações próprias (`so01.tsx` a `so04.tsx`) e a aula padrão (`padrao.tsx`) |
-| `src/simuladores/` | Simuladores e a lógica deles, com testes |
-| `src/telas/` | Menu lateral, lista de aulas, tela da aula, login, perfil e privacidade |
-| `src/conta/` | Login e banco de dados. A configuração do Firebase fica em `config.ts` |
-| `firestore.rules` | Regras do banco: cada pessoa só acessa a própria ficha |
-| `src/componentes/` | Peças usadas por várias aulas. Em `recursos.tsx`: quadrinhos, carrossel, cartões, mapa mental e resumo narrado. Em `atividades.tsx`: roteiro, equipes, debate, perguntas sorteadas e entrega |
-| `src/estado.ts` | Progresso, favoritas e anotações, salvos na conta |
-| `src/estilos/` | Cores (`index.css`), telas (`telas.css` e `conta.css`) e conteúdo das aulas (`aulas.css`) |
-| `DESIGN.md` | Cores, pesos de fonte e regras de uso |
+## Como acessar
 
-## Criar uma aula com simulações
+Abra o [SalaHub](https://alexsandfarias-dev.github.io/salahub/) e entre com sua conta. Se for seu primeiro acesso, selecione **Fazer cadastro**, confirme seu e-mail e aguarde a liberação do professor.
 
-1. Crie `src/aulas/soNN.tsx` no formato de `so02.tsx`. Use `emPartes(aula, atividades, depois)`: cerca de 1h30 de aula e 1h30 de atividades em sala.
-2. Registre a aula em `src/aulas/index.tsx`.
-
-## Login obrigatório
-
-Quem abre o site vê a tela de login. As aulas aparecem depois de entrar. Só entra quem está na lista da turma e confirmou o e-mail. O aluno preenche o formulário em `#cadastro`, confirma o e-mail e espera. O administrador envia o formulário e libera cada pessoa no Painel administrativo. A lista (coleção `turma`) e os cadastros (coleção `cadastros`) ficam no banco, nunca no repositório.
-
-O e-mail do administrador aparece em dois lugares, que precisam ser iguais: `src/conta/config.ts` e `firestore.rules`. Quando as regras mudarem, publique-as no Firebase antes de publicar o site.
-
-Isso controla o acesso às telas e ao banco, mas não protege segredos: o repositório e os arquivos do site são públicos.
-
-## Ligar o Firebase
-
-Enquanto `src/conta/config.ts` estiver vazio, o site funciona sem login. Para ligar as contas:
-
-1. Em https://console.firebase.google.com, crie um projeto.
-2. Em Authentication, Método de login, ative **E-mail/senha** e **Google**.
-3. Em Authentication, Configurações, Domínios autorizados, inclua `alexsandfarias-dev.github.io`.
-4. Em Firestore Database, crie o banco em **modo de produção**. Na aba Regras, cole o conteúdo de `firestore.rules` e publique.
-5. Em Configurações do projeto, Seus aplicativos, registre um app da Web e copie `apiKey`, `authDomain`, `projectId` e `appId` para `src/conta/config.ts`.
-
-Esses quatro valores não são senhas e podem ficar no repositório. A chave de conta de serviço (arquivo `.json`) é secreta e nunca deve entrar aqui.
-
-## Publicar
-
-No Windows, `publicar.bat` envia as alterações. Cada envio para `main` publica o site pelo GitHub Actions. No repositório, em Settings, Pages, a opção Source deve estar em GitHub Actions.
-
-## Atenção
-
-O repositório é público. Não envie gabaritos, notas, dados de estudantes, PDFs de livros nem imagens sem licença de uso.
+Na página de aulas, escolha um tema ou selecione **Continue de onde parou** para retomar seus estudos.
